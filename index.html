@@ -1,0 +1,1038 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0078D7">
+  <title>Makii — Web Design Portal</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles-lumia.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <svg class="svg-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/><path d="M8 6.2V3.8h4"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.7-4 3.3-6 8-6s7.3 2 8 6"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><path d="M2.9 12h18.2M12 2.7c2.8 2.8 4 5.9 4 9.3s-1.2 6.5-4 9.3c-2.8-2.8-4-5.9-4-9.3s1.2-6.5 4-9.3Z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M12 6.5v5.7l4 2.4"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="M3 9h18M6 15h4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M8 14.2c1.1 1.5 2.4 2.2 4 2.2s2.9-.7 4-2.2M8.2 9.3h.1M15.7 9.3h.1"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 9 5 5 5-5"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.5 2.9 6 6.6 1-4.8 4.7 1.1 6.6-5.8-3.1-5.8 3.1 1.1-6.6-4.8-4.7 6.6-1z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 4.5h16a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5h-8l-5.5 3v-3H4A1.5 1.5 0 0 1 2.5 16V6A1.5 1.5 0 0 1 4 4.5Z"/><path d="M7 9h10M7 13h7"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10.2c0 5.2-8 11.3-8 11.3S4 15.4 4 10.2a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M9.4 9a2.7 2.7 0 1 1 4.5 2c-1.2 1-1.9 1.5-1.9 3M12 17.5h.01"/></symbol>
+    <symbol id="i-mouse" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="5.5"/><path d="M12 2.8v5M6.8 10h10.4"/></symbol>
+    <symbol id="i-zoom-in" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16.2 16.2 5.1 5.1M10.8 7.5v6.6M7.5 10.8h6.6"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="m10 8 6 4-6 4z"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6.5h7l2 2h9v10.8a1.7 1.7 0 0 1-1.7 1.7H4.7A1.7 1.7 0 0 1 3 19.3z"/><path d="M3 9h18"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12s3.2-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.2 6.5-9.5 6.5S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+    <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 2.7 20 6v5.2c0 5-3.1 8.2-8 10.1-4.9-1.9-8-5.1-8-10.1V6z"/><path d="m8.2 12.1 2.4 2.4 5.2-5.2"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M6 9h.01M9 9h.01M12 9h.01M15 9h.01M18 9h.01M6 12h.01M9 12h.01M12 12h.01M15 12h.01M18 12h.01M8 15.5h8"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M12 10.5v6M12 7.3h.01"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 2.8h8l5 5v13.4H6z"/><path d="M14 2.8v5h5M9 13h7M9 16.5h7"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 2.8 21 7l-4 4.2M3 11V9a2 2 0 0 1 2-2h16M7 21.2 3 17l4-4.2M21 13v2a2 2 0 0 1-2 2H3"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z"/><path d="m19.4 13.5 1.1.9-1.6 2.8-1.4-.5a7.8 7.8 0 0 1-1.7 1l-.2 1.5h-3.2l-.3-1.5a7.8 7.8 0 0 1-1.7-1l-1.4.5-1.6-2.8 1.1-.9a7.3 7.3 0 0 1 0-2l-1.1-.9 1.6-2.8 1.4.5a7.8 7.8 0 0 1 1.7-1l.3-1.5h3.2l.2 1.5a7.8 7.8 0 0 1 1.7 1l1.4-.5 1.6 2.8-1.1.9a7.3 7.3 0 0 1 0 2Z"/></symbol>
+    <symbol id="tech-html" viewBox="0 0 48 48"><path fill="#E34F26" d="M5 3h38l-3.5 35L24 45 8.5 38z"/><path fill="#fff" d="M13 10h23l-.6 4.7H18.2l.5 4.7h15.9l-1.5 12.2L24 35.5l-9-3-.6-6h4.8l.3 2.5 4.5 1.5 4.7-1.5.6-5.1H14.8z"/></symbol>
+    <symbol id="tech-css" viewBox="0 0 48 48"><path fill="#1572B6" d="M5 3h38l-3.5 35L24 45 8.5 38z"/><path fill="#fff" d="M13 10h23l-.5 4.7H18.1l.4 4.4h15.9l-1.8 12.7L24 35.5l-9-3-.6-6h4.8l.3 2.5 4.5 1.5 4.7-1.5.5-3.7H14.6z"/></symbol>
+    <symbol id="tech-js" viewBox="0 0 48 48"><rect x="3" y="3" width="42" height="42" rx="2" fill="#F7DF1E"/><text x="8" y="34" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="900" fill="#252525">JS</text></symbol>
+    <symbol id="tech-json" viewBox="0 0 48 48"><path fill="none" stroke="#626B78" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M18 8h-3c-3 0-4 2-4 5v5c0 3-1 5-4 6 3 1 4 3 4 6v5c0 3 1 5 4 5h3M30 8h3c3 0 4 2 4 5v5c0 3 1 5 4 6-3 1-4 3-4 6v5c0 3-1 5-4 5h-3"/><circle cx="24" cy="24" r="2.5" fill="#E3A33D"/></symbol>
+    <symbol id="tech-firebase" viewBox="0 0 48 48"><path fill="#FFA000" d="M8 36 15 5c.3-1.5 2.2-1.7 2.9-.3l6 11.4z"/><path fill="#F57C00" d="m8 36 23-28c1-1.2 2.9-.7 3.1.9L38 35 23.6 44z"/><path fill="#FFCA28" d="m8 36 7-10 9 18z"/><path fill="#F57C00" d="m8 36 16-20 10 19-10 9z"/></symbol>
+    <symbol id="tech-ts" viewBox="0 0 48 48"><rect x="3" y="3" width="42" height="42" rx="1" fill="#3178C6"/><path fill="#fff" d="M8 15h17v5h-6v17h-5V20H8zm18 18 4-2c.6 1.5 1.8 2.2 3.5 2.2 1.4 0 2.2-.6 2.2-1.6 0-1.1-.9-1.5-3.3-2.5-3.3-1.3-5.2-2.8-5.2-6 0-3.4 2.5-5.6 6.5-5.6 3.2 0 5.5 1.3 6.7 3.9l-3.8 2.2c-.7-1.3-1.5-1.8-2.8-1.8-1.2 0-1.9.5-1.9 1.4 0 1 .8 1.4 2.9 2.3 3.7 1.5 5.7 2.9 5.7 6.2 0 3.7-2.8 5.9-7 5.9-3.8 0-6.4-1.7-7.5-4.6z"/></symbol>
+    <symbol id="tech-python" viewBox="0 0 48 48"><path fill="#3776AB" d="M23.8 4C13.5 4 14 8.5 14 8.5v5.1h10v1.7H9.8S4 14.6 4 25.1s5.1 10.1 5.1 10.1h3v-5.4s-.2-6 5.8-6h10s5.6.1 5.6-5.4V9.1S34.4 4 23.8 4Zm-5.5 5.2a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8Z"/><path fill="#FFD343" d="M24.2 44c10.3 0 9.8-4.5 9.8-4.5v-5.1H24v-1.7h14.2s5.8.7 5.8-9.8-5.1-10.1-5.1-10.1h-3v5.4s.2 6-5.8 6h-10s-5.6-.1-5.6 5.4v9.3S13.6 44 24.2 44Zm5.5-5.2a1.9 1.9 0 1 1 0-3.8 1.9 1.9 0 0 1 0 3.8Z"/></symbol>
+  </svg>
+
+  <div class="site-wrap">
+
+
+
+    <main id="inicio">
+
+
+      <section class="lumia-hub" aria-labelledby="lumiaHubTitle">
+        <div class="lumia-hub-heading">
+          <div><span class="section-eyebrow">START / MAKII PORTAL</span><h2 id="lumiaHubTitle" tabindex="-1">Explora mi espacio.</h2></div>
+          <span class="lumia-hub-note">INTERFAZ PERSONAL · 2026</span>
+        </div>
+        <div class="lumia-live-grid">
+          <button class="lumia-tile lumia-tile-globe" id="openGlobeTile" type="button" aria-label="Abrir Globe Mode y explorar el mundo de proyectos">
+            <img src="src/img/globe.png" alt="" class="lumia-tile-image">
+            <span class="lumia-tile-shade" aria-hidden="true"></span>
+            <span class="lumia-tile-copy"><small>EXPERIENCIA 3D / 01</small><strong>Globe Mode</strong><span>Explora el mundo de proyectos <svg class="icon"><use href="#i-arrow"/></svg></span></span>
+            <span class="lumia-tile-corner" aria-hidden="true">↗</span>
+          </button>
+          <div class="lumia-tool-grid" aria-label="Accesos del portal personal">
+            <button class="lumia-tile lumia-tool-tile tile-profile" id="openUserProfileTile" type="button" aria-haspopup="dialog" aria-controls="profileModal"><span class="lumia-tile-symbol"><img class="portal-sprite" src="assets/sprites/profile-smile.png" alt="" aria-hidden="true"></span><span class="lumia-tile-copy"><small>CLIENT AREA / MI ESPACIO</small><strong>Perfil de usuario</strong><span>Tu cuenta y recompensas <svg class="icon"><use href="#i-arrow"/></svg></span></span></button>
+            <a class="lumia-tile lumia-tool-tile tile-payments" id="openPaymentMethodsTile" href="#pagos"><span class="lumia-tile-symbol"><img class="portal-sprite" src="assets/sprites/payment-card.png" alt="" aria-hidden="true"></span><span class="lumia-tile-copy"><small>WALLET</small><strong>Métodos de pago</strong><span>Métodos guardados <svg class="icon"><use href="#i-arrow"/></svg></span></span></a>
+            <a class="lumia-tile lumia-tool-tile tile-contacts" id="openContactsTile" href="#contacto" aria-controls="contacto"><span class="lumia-tile-symbol"><img class="portal-sprite" src="assets/sprites/contact-envelope.png" alt="" aria-hidden="true"></span><span class="lumia-tile-copy"><small>CONTACTO</small><strong>Contactos</strong><span>Hablemos de tu idea <svg class="icon"><use href="#i-arrow"/></svg></span></span></a>
+            <button class="lumia-tile lumia-tool-tile tile-settings" id="openSettingsTile" type="button" aria-controls="userSettingsPage"><span class="lumia-tile-symbol"><img class="portal-sprite" src="assets/sprites/settings-return.png" alt="" aria-hidden="true"></span><span class="lumia-tile-copy"><small>PREFERENCIAS</small><strong>Configuración</strong><span>Ajustes de interfaz <svg class="icon"><use href="#i-arrow"/></svg></span></span></button>
+            <button class="lumia-tile lumia-tool-tile tile-reviews" id="openReviewsTile" type="button" aria-controls="reviewsPage"><span class="lumia-tile-symbol"><img class="portal-sprite" src="assets/sprites/reviews-message.png" alt="" aria-hidden="true"></span><span class="lumia-tile-copy"><small>FEEDBACK</small><strong>Reseñas</strong><span>Opiniones y experiencias <svg class="icon"><use href="#i-arrow"/></svg></span></span></button>
+            <button class="lumia-tile lumia-tool-tile tile-programmer" id="openProgrammerProfileTile" type="button" aria-controls="developerProfilePage"><span class="lumia-tile-symbol"><img class="portal-sprite" src="assets/sprites/profile-crown.png" alt="" aria-hidden="true"></span><span class="lumia-tile-copy"><small>MAKII / DEVELOPER</small><strong>Conoce a tu programador</strong><span>La persona detrás del código <svg class="icon"><use href="#i-arrow"/></svg></span></span></button>
+            <a class="lumia-tile lumia-tool-tile tile-design-change" id="openDesignContactTile" href="#contacto" aria-controls="contacto" aria-label="Solicitar un cambio de diseño"><span class="lumia-tile-symbol"><img class="portal-sprite" src="assets/sprites/help-scribble.png" alt="" aria-hidden="true"></span><span class="lumia-tile-copy"><small>AJUSTES / DISEÑO</small><strong>¿Cambio de diseño?</strong><span>¿Quieres modificar algo? <svg class="icon"><use href="#i-arrow"/></svg></span></span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="portal-shortcuts technology-menu" aria-labelledby="shortcutTitle">
+        <div class="technology-divider">
+          <svg class="technology-divider-art" viewBox="0 0 1480 82" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true">
+            <defs>
+              <linearGradient id="makiiTechBase" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#b9edff"/>
+                <stop offset="24%" stop-color="#69caff"/>
+                <stop offset="52%" stop-color="#329dff"/>
+                <stop offset="76%" stop-color="#1472f1"/>
+                <stop offset="100%" stop-color="#063dbd"/>
+              </linearGradient>
+              <radialGradient id="makiiTechBlueGlow">
+                <stop offset="0%" stop-color="#effcff" stop-opacity=".98"/>
+                <stop offset="38%" stop-color="#82dcff" stop-opacity=".82"/>
+                <stop offset="100%" stop-color="#268bff" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="makiiTechWhiteGlow">
+                <stop offset="0%" stop-color="#f5fdff" stop-opacity=".98"/>
+                <stop offset="52%" stop-color="#a9e6ff" stop-opacity=".72"/>
+                <stop offset="100%" stop-color="#5aaeff" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="makiiTechDarkGlow">
+                <stop offset="0%" stop-color="#073aab" stop-opacity=".78"/>
+                <stop offset="55%" stop-color="#1769d8" stop-opacity=".52"/>
+                <stop offset="100%" stop-color="#348fff" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="makiiTechFlow" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#1266ff" stop-opacity="0"/>
+                <stop offset="23%" stop-color="#7bd8ff" stop-opacity=".78"/>
+                <stop offset="48%" stop-color="#effcff" stop-opacity=".94"/>
+                <stop offset="72%" stop-color="#62baff" stop-opacity=".72"/>
+                <stop offset="100%" stop-color="#0647d6" stop-opacity="0"/>
+              </linearGradient>
+              <filter id="makiiTechSoftBlur" x="-30%" y="-100%" width="160%" height="300%">
+                <feGaussianBlur stdDeviation="13"/>
+              </filter>
+              <filter id="makiiTechOuterGlow" x="-10%" y="-90%" width="120%" height="280%">
+                <feGaussianBlur stdDeviation="7"/>
+              </filter>
+              <clipPath id="makiiTechBarClip">
+                <rect x="5" y="7" width="1470" height="68" rx="34"/>
+              </clipPath>
+            </defs>
+
+            <!-- Abstract blue-to-white-to-black energy flow. -->
+            <rect x="8" y="10" width="1464" height="64" rx="32"
+                  fill="#0750ff" opacity=".34" filter="url(#makiiTechOuterGlow)"/>
+            <g clip-path="url(#makiiTechBarClip)">
+              <rect class="tech-divider-base" x="5" y="7" width="1470" height="68" fill="url(#makiiTechBase)"/>
+              <ellipse class="tech-flow-blue" cx="310" cy="39" rx="385" ry="88"
+                       fill="url(#makiiTechBlueGlow)" filter="url(#makiiTechSoftBlur)"/>
+              <ellipse class="tech-flow-white" cx="790" cy="39" rx="390" ry="82"
+                       fill="url(#makiiTechWhiteGlow)" filter="url(#makiiTechSoftBlur)"/>
+              <ellipse class="tech-flow-dark" cx="1260" cy="42" rx="340" ry="86"
+                       fill="url(#makiiTechDarkGlow)" filter="url(#makiiTechSoftBlur)"/>
+              <path class="tech-flow-ribbon" d="M-35 65 C180 -2 345 2 520 43 S830 91 1010 36 S1305 -1 1515 52"
+                    fill="none" stroke="url(#makiiTechFlow)" stroke-width="34" stroke-linecap="round"
+                    opacity=".58" filter="url(#makiiTechSoftBlur)"/>
+              <path class="tech-flow-thread" d="M-20 58 C190 8 365 13 540 43 S850 78 1035 37 S1320 12 1500 48"
+                    fill="none" stroke="url(#makiiTechFlow)" stroke-width="3.2" stroke-linecap="round"
+                    opacity=".72" stroke-dasharray="150 95"/>
+            </g>
+            <!-- Strong blue outline, replacing the former violet accent. -->
+            <rect x="5" y="7" width="1470" height="68" rx="34"
+                  fill="none" stroke="#063bff" stroke-width="7"/>
+          </svg>
+          <h2 id="shortcutTitle" class="technology-section-title">Lenguajes que puedo trabajar</h2>
+        </div>
+        <div class="quick-tech-area">
+          <div class="quick-tech-row" aria-label="Ocho tecnologías: HTML, CSS, JavaScript, JSON, PHP, TypeScript, Python y C">
+            <div class="quick-tech-item" role="img" aria-label="HTML"><span class="quick-tech-icon-frame"><svg class="quick-tech-logo" aria-hidden="true"><use href="#tech-html"/></svg></span></div>
+            <div class="quick-tech-item" role="img" aria-label="CSS"><span class="quick-tech-icon-frame"><svg class="quick-tech-logo" aria-hidden="true"><use href="#tech-css"/></svg></span></div>
+            <div class="quick-tech-item" role="img" aria-label="JavaScript"><span class="quick-tech-icon-frame"><svg class="quick-tech-logo" aria-hidden="true"><use href="#tech-js"/></svg></span></div>
+            <div class="quick-tech-item" role="img" aria-label="JSON"><span class="quick-tech-icon-frame"><svg class="quick-tech-logo" aria-hidden="true"><use href="#tech-json"/></svg></span></div>
+            <div class="quick-tech-item" role="img" aria-label="PHP"><span class="quick-tech-icon-frame"><img class="quick-tech-logo quick-tech-image" src="src/img/PHP.png" alt="" aria-hidden="true"></span></div>
+            <div class="quick-tech-item" role="img" aria-label="TypeScript"><span class="quick-tech-icon-frame"><svg class="quick-tech-logo" aria-hidden="true"><use href="#tech-ts"/></svg></span></div>
+            <div class="quick-tech-item" role="img" aria-label="Python"><span class="quick-tech-icon-frame"><svg class="quick-tech-logo" aria-hidden="true"><use href="#tech-python"/></svg></span></div>
+            <div class="quick-tech-item" role="img" aria-label="C"><span class="quick-tech-icon-frame"><img class="quick-tech-logo quick-tech-image" src="src/img/C.png" alt="" aria-hidden="true"></span></div>
+          </div>
+        </div>
+      </section>
+
+
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="globeModal" role="dialog" aria-modal="true" aria-labelledby="globeTitle">
+    <!-- Full-viewport loading layer: covers the complete Project World interface. -->
+    <div class="maki-loader" id="makiLoader" aria-live="polite" aria-label="Cargando Globe Mode">
+      <div class="maki-loader-daylight" aria-hidden="true">
+        <span class="maki-loader-sun"></span>
+        <span class="maki-loader-cloud maki-loader-cloud-a"></span>
+        <span class="maki-loader-cloud maki-loader-cloud-b"></span>
+      </div>
+      <div class="maki-loader-stars" aria-hidden="true"></div>
+      <div class="maki-loader-nebula" aria-hidden="true"></div>
+      <div class="maki-loader-grid"></div>
+      <div class="maki-loader-orbit maki-loader-orbit-a"></div>
+      <div class="maki-loader-orbit maki-loader-orbit-b"></div>
+      <div class="maki-loader-figure" aria-hidden="true">
+        <span class="maki-loader-beam" aria-hidden="true"></span>
+        <span class="maki-loader-emitter" aria-hidden="true"></span>
+        <img class="maki-loader-mascot" src="assets/sprites/maki-loader-mascot.png" alt="">
+        <span class="maki-loader-hologram" aria-hidden="true"></span>
+        <span class="maki-loader-scanline" aria-hidden="true"></span>
+        <span class="maki-loader-electric maki-loader-electric-a" aria-hidden="true"></span>
+        <span class="maki-loader-electric maki-loader-electric-b" aria-hidden="true"></span>
+      </div>
+      <div class="maki-loader-copy"><span class="maki-loader-kicker">MAKII / PROJECT WORLD</span><strong id="makiLoaderTitle">INICIALIZANDO GLOBE MODE</strong><span id="makiLoaderStatus">Preparando entorno 3D…</span></div>
+      <div class="maki-loader-progress"><span></span></div>
+      <div class="maki-loader-foot"><span>THREE.JS SYSTEM</span><span id="makiLoaderPercent">PLEASE WAIT</span></div>
+      <button class="maki-loader-continue" id="makiLoaderContinue" type="button" hidden>Continuar con vista de respaldo</button>
+    </div>
+    <div class="globe-window">
+      <div class="modal-topbar globe-topbar">
+        <div class="globe-title-block"><span class="section-eyebrow">PROJECT WORLD / プロジェクトマップ</span><h2 id="globeTitle">Un mundo de proyectos</h2></div>
+        <nav class="globe-nav-feed" aria-label="Navegación de Globe Mode">
+          <button class="globe-nav-button" type="button" data-globe-action="home" aria-label="Volver al inicio del portal">
+            <span class="globe-nav-icon-frame"><img src="assets/sprites/globe-nav-home.png" alt=""><i class="globe-nav-scan" aria-hidden="true"></i></span><span class="globe-nav-label">Inicio</span><span class="globe-nav-emitter" aria-hidden="true"></span>
+          </button>
+          <button class="globe-nav-button" type="button" data-globe-action="help" aria-label="Abrir el centro de ayuda de Globe Mode">
+            <span class="globe-nav-icon-frame"><img src="assets/sprites/globe-nav-help.png" alt=""><i class="globe-nav-scan" aria-hidden="true"></i></span><span class="globe-nav-label">¿Ayuda?</span><span class="globe-nav-emitter" aria-hidden="true"></span>
+          </button>
+          <button class="globe-nav-button is-active" type="button" data-globe-action="world" aria-label="Mostrar vista general del globo" aria-pressed="true">
+            <span class="globe-nav-icon-frame"><img src="assets/sprites/globe-nav-world.png" alt=""><i class="globe-nav-scan" aria-hidden="true"></i></span><span class="globe-nav-label">Vista general</span><span class="globe-nav-emitter" aria-hidden="true"></span>
+          </button>
+          <button class="globe-nav-button" type="button" data-globe-action="zoom-in" aria-label="Acercar la vista del globo">
+            <span class="globe-nav-icon-frame"><img src="assets/sprites/globe-nav-zoom-in.png" alt=""><i class="globe-nav-scan" aria-hidden="true"></i></span><span class="globe-nav-label">Acercar</span><span class="globe-nav-emitter" aria-hidden="true"></span>
+          </button>
+          <button class="globe-nav-button" type="button" data-globe-action="zoom-out" aria-label="Alejar la vista del globo">
+            <span class="globe-nav-icon-frame"><img src="assets/sprites/globe-nav-zoom-out.png" alt=""><i class="globe-nav-scan" aria-hidden="true"></i></span><span class="globe-nav-label">Alejar</span><span class="globe-nav-emitter" aria-hidden="true"></span>
+          </button>
+          <button class="globe-nav-button" id="globeSlideshowLaunch" type="button" data-globe-action="projects" aria-label="Iniciar o detener la presentación de proyectos" aria-pressed="false">
+            <span class="globe-nav-icon-frame"><img src="assets/sprites/globe-nav-media.png" alt=""><i class="globe-nav-scan" aria-hidden="true"></i></span><span class="globe-nav-label">Slide show</span><span class="globe-nav-emitter" aria-hidden="true"></span>
+          </button>
+        </nav>
+      </div>
+      <p class="modal-intro">Project World identifica el país a partir de las coordenadas registradas para cada trabajo y resalta ese territorio en la textura de la Tierra. No utiliza la ubicación del visitante.</p>
+      <div class="globe-modal-grid">
+        <div class="globe-scene">
+          <div class="scene-stars"></div>
+          <!-- The WebGL canvas now spans the entire scene, not only the lower Earth horizon. -->
+          <div class="earth-three-host" id="earthThreeHost" aria-label="Tierra 3D interactiva">
+            <div class="earth-three-label" id="earth3DLabel" aria-hidden="true"></div>
+          </div>
+          <div class="globe-live-reaction" id="globeLiveReaction" data-mood="happy" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="profileModal" aria-label="Abrir el perfil de Makii y adjuntar un trabajo terminado" title="Abrir perfil de Makii">
+            <div class="globe-live-figure" aria-hidden="true">
+              <span class="globe-live-frame" aria-hidden="true"></span>
+              <div class="globe-live-motion">
+                <span class="globe-live-aura"></span>
+                <span class="globe-live-beam"></span>
+                <img class="globe-live-mascot globe-live-mascot-static" src="assets/sprites/live-reaction/happy-rest.png" alt="">
+                <img class="globe-live-mascot globe-live-mascot-animated" alt="" aria-hidden="true">
+                <span class="globe-live-hologram"></span>
+                <span class="globe-live-scanline"></span>
+                <span class="globe-live-electric globe-live-electric-a"></span>
+                <span class="globe-live-electric globe-live-electric-b"></span>
+              </div>
+              <span class="globe-live-emitter"></span>
+            </div>
+            <span class="globe-live-status"><i aria-hidden="true"></i>LIVE REACTION · PROFILE</span>
+          </div>
+          <svg class="projector-beams" id="projectorBeams" aria-hidden="true">
+            <path class="projector-beam projector-beam-soft" id="projectorBeamSoft" pathLength="1" d=""></path>
+            <path class="projector-beam projector-beam-core" id="projectorBeamCore" pathLength="1" d=""></path>
+            <circle class="projector-beam-origin" id="projectorBeamOrigin" cx="0" cy="0" r="5"></circle>
+          </svg>
+          <section class="globe-slideshow" id="globeSlideshow" aria-label="Presentación automática de proyectos" aria-live="polite" hidden>
+            <div class="globe-slideshow-progress" aria-hidden="true"><span id="globeSlideshowProgress"></span></div>
+            <div class="globe-slideshow-heading">
+              <span class="globe-slideshow-kicker"><i></i> PROJECT WORLD / SLIDE SHOW</span>
+              <span class="globe-slideshow-count" id="globeSlideshowCount">01 / 03</span>
+            </div>
+            <div class="globe-slideshow-main">
+              <figure class="globe-slideshow-media" id="globeSlideshowMedia">
+                <img id="globeSlideshowImage" alt="" hidden>
+                <div class="globe-slideshow-no-image" id="globeSlideshowNoImage" hidden>
+                  <span class="globe-slideshow-file-icon" aria-hidden="true">W</span>
+                  <span>PROJECT FILE<br><b>NO PREVIEW</b></span>
+                </div>
+                <figcaption id="globeSlideshowMediaCaption">PROJECT PREVIEW</figcaption>
+              </figure>
+              <div class="globe-slideshow-copy">
+                <div class="globe-slideshow-meta"><span id="globeSlideshowIndex">PROJECT 01</span><span class="globe-slideshow-country"><img id="globeSlideshowFlag" src="assets/flags/MX.png" alt="Bandera de México"><span id="globeSlideshowCountry">MÉXICO</span></span></div>
+                <h3 id="globeSlideshowTitle">Noguera_Cosmetology</h3>
+                <p id="globeSlideshowSummary"></p>
+              </div>
+            </div>
+            <div class="globe-slideshow-footer">
+              <div class="globe-slideshow-controls" aria-label="Controles de presentación">
+                <button type="button" id="globeSlideshowPrevious" aria-label="Proyecto anterior">‹</button>
+                <button type="button" id="globeSlideshowPlay" aria-label="Pausar presentación">Ⅱ <span>PAUSAR</span></button>
+                <button type="button" id="globeSlideshowNext" aria-label="Proyecto siguiente">›</button>
+                <button type="button" id="globeSlideshowOpen">ABRIR PROYECTO <b>↗</b></button>
+              </div>
+              <span class="globe-slideshow-status" id="globeSlideshowStatus">PRESENTACIÓN AUTOMÁTICA · 8 S POR PROYECTO</span>
+            </div>
+          </section>
+          <section class="projector-card" id="projectorCard" aria-live="polite" aria-hidden="true" hidden>
+            <div class="projector-card-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div class="projector-card-head">
+              <span class="projector-kicker" aria-hidden="true"></span>
+              <h3 class="projector-card-title" id="projectorCardTitle"></h3>
+              <button class="projector-close" id="projectorClose" type="button" aria-label="Cerrar proyección">×</button>
+            </div>
+            <div class="projector-card-content" id="projectorCardContent"></div>
+            <div class="projector-card-foot" aria-hidden="true"></div>
+          </section>
+          <div class="scene-label scene-label-top">PROJECT LOCATION SYSTEM <span id="globe3DStatus">● ESPERANDO</span></div>
+          <div class="earth-horizon" id="earthHorizon">
+            <div class="earth-globe earth-globe-fallback" id="earthGlobe" aria-hidden="true"><div class="earth-graticule"></div><div class="earth-land land-one"></div><div class="earth-land land-two"></div><div class="earth-land land-three"></div><div class="earth-shine"></div><div class="earth-marker" id="earthMarker"><i></i><span id="earthMarkerLabel">PROJECT LOCATION</span></div></div>
+          </div>
+          <div class="scene-coordinates"><span id="sceneCountry">SIN PAÍS SELECCIONADO</span><span id="sceneCoordinates">—</span></div>
+          <div class="scene-bottom-line"><span></span> DRAG TO ROTATE · SELECT PROJECT TO LOCATE <span></span></div>
+        </div>
+        <div class="world-project-list is-collapsed"><div class="world-list-heading">TRABAJOS REGISTRADOS <span>03 PROYECTOS</span></div>
+          <button class="world-project" data-world-project="world-noguera" type="button"><span class="world-project-index">01</span><span class="world-project-main"><b>Noguera_Cosmetology</b><small>Aplicación web · coordenadas de prueba</small></span><span class="world-project-country"><b data-country-code>··</b> <svg class="icon"><use href="#i-pin"/></svg></span></button>
+          <button class="world-project" data-world-project="world-makiiverse" type="button"><span class="world-project-index">02</span><span class="world-project-main"><b>Makiiverse</b><small>Interfaz social · Japón</small></span><span class="world-project-country"><b data-country-code>··</b> <svg class="icon"><use href="#i-pin"/></svg></span></button>
+          <button class="world-project" data-world-project="world-wut" type="button"><span class="world-project-index">03</span><span class="world-project-main"><b>WUT-Miiverse</b><small>Proyecto Wii U · Japón</small></span><span class="world-project-country"><b data-country-code>··</b> <svg class="icon"><use href="#i-pin"/></svg></span></button>
+          <div class="world-detail" id="worldDetail"><span class="detail-label">PROJECT FILE / READY</span><h3>Selecciona un trabajo</h3><p>Al elegir un trabajo, el sistema consulta sus coordenadas, identifica el país y lo resalta sobre la textura terrestre.</p><div class="world-detail-data"><span>ESTADO <b>ESPERANDO</b></span><span>PAÍS <b id="worldCountryValue">Sin seleccionar</b></span></div><button class="button-outline world-open-project" id="worldOpenProject" type="button" disabled>Ver ficha <svg class="icon"><use href="#i-arrow"/></svg></button></div>
+        </div>
+      </div>
+      <div class="modal-footnote"><span>ⓘ Coordenadas de prueba. Reemplázalas por ubicaciones públicas y autorizadas.</span><span>FRONTERAS: NATURAL EARTH · MAKII / PROJECT WORLD</span></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+    <div class="project-modal-window"><div class="modal-topbar"><div><span class="section-eyebrow">PROJECT FILE / 制作詳細</span><h2 id="projectModalTitle">Ficha del proyecto</h2></div><button class="modal-close" data-close="projectModal" type="button" aria-label="Cerrar">×</button></div><div id="projectModalContent" class="project-modal-content"></div><div class="project-modal-footer"><span>Plantilla de interfaz · Contenido editable</span><button class="button-red" data-close="projectModal" type="button">Cerrar <svg class="icon"><use href="#i-arrow"/></svg></button></div></div>
+  </div>
+
+
+  <div class="modal-backdrop hidden help-modal-backdrop" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpMenuTitle">
+    <div class="help-hologram-window">
+      <button class="modal-close help-close" data-close="helpModal" type="button" aria-label="Cerrar ayuda">×</button>
+
+      <section class="help-menu-screen" id="helpMenuScreen">
+        <header class="help-menu-header">
+          <span class="help-menu-kicker">MAKII PORTAL / USER GUIDE · 使い方ガイド</span>
+          <div class="help-menu-title-row">
+            <span class="help-menu-emblem" aria-hidden="true"><svg class="icon"><use href="#i-help"/></svg></span>
+            <div class="help-menu-title-copy">
+              <h2 id="helpMenuTitle">¿Cómo exploramos?</h2>
+              <p>Una guía rápida para descubrir proyectos, países y funciones del portal.</p>
+            </div>
+          </div>
+          <div class="help-menu-highlights" aria-hidden="true">
+            <span><svg class="icon"><use href="#i-globe"/></svg> GLOBE MODE</span>
+            <span><svg class="icon"><use href="#i-play"/></svg> SLIDE SHOW</span>
+            <span><svg class="icon"><use href="#i-folder"/></svg> PROJECT FILES</span>
+          </div>
+        </header>
+        <nav class="help-topic-list" aria-label="Temas de ayuda">
+          <button class="help-topic-button" type="button" data-help-topic="globe" data-help-icon="i-globe"><span class="help-topic-icon"><svg class="icon"><use href="#i-globe"/></svg></span><span class="help-topic-copy"><b>Explora Globe Mode</b><small>Conoce el atlas y sus proyectos.</small></span><span class="help-topic-arrow" aria-hidden="true">›</span></button>
+          <button class="help-topic-button" type="button" data-help-topic="controls" data-help-icon="i-mouse"><span class="help-topic-icon"><svg class="icon"><use href="#i-mouse"/></svg></span><span class="help-topic-copy"><b>Controla la Tierra</b><small>Arrastre, ejes y movimiento.</small></span><span class="help-topic-arrow" aria-hidden="true">›</span></button>
+          <button class="help-topic-button" type="button" data-help-topic="zoom" data-help-icon="i-zoom-in"><span class="help-topic-icon"><svg class="icon"><use href="#i-zoom-in"/></svg></span><span class="help-topic-copy"><b>Zoom y enfoque</b><small>Acércate a una región sin perderla de vista.</small></span><span class="help-topic-arrow" aria-hidden="true">›</span></button>
+          <button class="help-topic-button" type="button" data-help-topic="countries" data-help-icon="i-map"><span class="help-topic-icon"><svg class="icon"><use href="#i-map"/></svg></span><span class="help-topic-copy"><b>Países y fronteras</b><small>Lee el mapa y los territorios iluminados.</small></span><span class="help-topic-arrow" aria-hidden="true">›</span></button>
+          <button class="help-topic-button" type="button" data-help-topic="regions" data-help-icon="i-grid"><span class="help-topic-icon"><svg class="icon"><use href="#i-grid"/></svg></span><span class="help-topic-copy"><b>Varios proyectos por país</b><small>Elige un trabajo desde el selector regional.</small></span><span class="help-topic-arrow" aria-hidden="true">›</span></button>
+          <button class="help-topic-button" type="button" data-help-topic="slideshow" data-help-icon="i-play"><span class="help-topic-icon"><svg class="icon"><use href="#i-play"/></svg></span><span class="help-topic-copy"><b>Project Slide Show</b><small>Recorre los trabajos automáticamente.</small></span><span class="help-topic-arrow" aria-hidden="true">›</span></button>
+          <button class="help-topic-button" type="button" data-help-topic="projector" data-help-icon="i-file"><span class="help-topic-icon"><svg class="icon"><use href="#i-file"/></svg></span><span class="help-topic-copy"><b>Fichas de proyecto</b><small>Abre un expediente y consulta sus detalles.</small></span><span class="help-topic-arrow" aria-hidden="true">›</span></button>
+          <button class="help-topic-button" type="button" data-help-topic="profile" data-help-icon="i-user"><span class="help-topic-icon"><svg class="icon"><use href="#i-user"/></svg></span><span class="help-topic-copy"><b>Perfil de Makii</b><small>Regresa a la presentación personal.</small></span><span class="help-topic-arrow" aria-hidden="true">›</span></button>
+          <button class="help-topic-button" type="button" data-help-topic="visibility" data-help-icon="i-shield-check"><span class="help-topic-icon"><svg class="icon"><use href="#i-shield-check"/></svg></span><span class="help-topic-copy"><b>Privacidad y publicación</b><small>Qué pueden ver los visitantes.</small></span><span class="help-topic-arrow" aria-hidden="true">›</span></button>
+          <button class="help-topic-button" type="button" data-help-topic="music" data-help-icon="i-music"><span class="help-topic-icon"><svg class="icon"><use href="#i-music"/></svg></span><span class="help-topic-copy"><b>Música y audio</b><small>Estado actual de las funciones de sonido.</small></span><span class="help-topic-arrow" aria-hidden="true">›</span></button>
+        </nav>
+        <footer class="help-menu-footnote"><span class="help-footnote-dot"></span> MAKII / PROJECT WORLD <span>·</span> EXPLORA A TU RITMO</footer>
+      </section>
+
+      <section class="help-article-screen" id="helpArticleScreen" hidden aria-live="polite">
+        <div class="help-article-controls">
+          <button class="help-back-button" id="helpBackButton" type="button"><svg class="icon"><use href="#i-arrow"/></svg> VOLVER A LA GUÍA</button>
+          <span class="help-article-kicker" id="helpArticleKicker">GUIDE 01</span>
+        </div>
+        <article class="help-topic-view">
+          <div class="help-article-topline">
+            <span class="help-article-icon" id="helpArticleIcon" aria-hidden="true"><svg class="icon"><use href="#i-globe"/></svg></span>
+            <span id="helpArticleStatus" class="help-article-status">DISPONIBLE</span>
+          </div>
+          <h3 id="helpArticleTitle">Explora Globe Mode</h3>
+          <p class="help-article-intro" id="helpArticleIntro"></p>
+          <ol class="help-article-steps" id="helpArticleSteps"></ol>
+          <div class="help-article-note" id="helpArticleNote"></div>
+        </article>
+        <div class="help-article-bottomline"><span><svg class="icon"><use href="#i-info"/></svg> GUÍA INTERACTIVA DEL PORTAL</span><span>MAKII / HELP CENTER</span></div>
+      </section>
+
+      <span class="help-hologram-corner help-corner-tl" aria-hidden="true"></span>
+      <span class="help-hologram-corner help-corner-tr" aria-hidden="true"></span>
+      <span class="help-hologram-corner help-corner-bl" aria-hidden="true"></span>
+      <span class="help-hologram-corner help-corner-br" aria-hidden="true"></span>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden help-modal-backdrop project-choice-backdrop" id="projectChoiceModal" role="dialog" aria-modal="true" aria-labelledby="projectChoiceTitle">
+    <div class="help-hologram-window project-choice-window">
+      <button class="modal-close help-close" type="button" data-close="projectChoiceModal" aria-label="Cerrar selector de proyectos">×</button>
+      <section class="help-menu-screen project-choice-screen">
+        <span class="help-menu-kicker">PROJECT DIRECTORY / 地域別プロジェクト</span>
+        <h2 id="projectChoiceTitle">Varios proyectos en esta ubicación</h2>
+        <p class="project-choice-intro">Selecciona el trabajo que deseas explorar. Todos abrirán el mismo expediente holográfico.</p>
+        <nav class="help-topic-list project-choice-list" id="projectChoiceList" aria-label="Proyectos disponibles en esta ubicación"></nav>
+        <div class="help-menu-footnote">MAKII / PROJECT LOCATION SYSTEM · SELECT ONE FILE</div>
+      </section>
+      <span class="help-hologram-corner help-corner-tl" aria-hidden="true"></span>
+      <span class="help-hologram-corner help-corner-tr" aria-hidden="true"></span>
+      <span class="help-hologram-corner help-corner-bl" aria-hidden="true"></span>
+      <span class="help-hologram-corner help-corner-br" aria-hidden="true"></span>
+    </div>
+  </div>
+
+  <section class="developer-profile-page hidden" id="developerProfilePage" aria-labelledby="developerProfileTitle" aria-describedby="developerProfileDescription">
+    <div class="developer-page-inner">
+      <header class="developer-page-header">
+        <button class="developer-page-back" id="closeDeveloperProfilePage" type="button" data-close="developerProfilePage" aria-label="Volver al portal">
+          <svg class="icon"><use href="#i-arrow"/></svg><span>Volver al portal</span>
+        </button>
+        <div class="developer-page-heading">
+          <span>MAKII / ABOUT THE DEVELOPER</span>
+          <h1 id="developerProfileTitle">Conoce a tu programador</h1>
+          <p id="developerProfileDescription">La persona, las ideas y el trabajo que hay detrás de este portal.</p>
+        </div>
+      </header>
+
+      <main class="developer-page-main">
+        <section class="developer-intro-card" aria-label="Presentación de Makii">
+          <div class="developer-intro-avatar"><img src="assets/sprites/profile-crown.png" alt="Emblema personal de Makii"></div>
+          <div class="developer-intro-copy">
+            <span class="developer-page-kicker">WEB DEVELOPER · CREATIVE BUILDER</span>
+            <h2>Hola, soy <strong>Makii.</strong></h2>
+            <p>Me gusta convertir ideas en experiencias que se puedan usar: desde una interfaz cuidada hasta la lógica que conecta cuentas, datos y funciones.</p>
+            <div class="developer-intro-tags" aria-label="Áreas principales"><span>Desarrollo web</span><span>Interfaces interactivas</span><span>Experimentación</span></div>
+          </div>
+          <div class="developer-intro-side"><span>BUILD</span><b>01—04</b><small>IDEA / CODE / TEST / REFINE</small></div>
+        </section>
+
+        <div class="developer-story-grid">
+          <section class="developer-story-card" aria-labelledby="developerStoryTitle">
+            <span class="developer-page-kicker">MY APPROACH / 01</span>
+            <h2 id="developerStoryTitle">Aprender construyendo. Mejorar resolviendo.</h2>
+            <p>Mi forma de trabajar es práctica: tomo una idea, construyo una primera versión, la pruebo, encuentro lo que falla y vuelvo al código para pulirla. Me gusta entender por qué algo funciona —o por qué no— en lugar de conformarme con que solo parezca terminado.</p>
+            <p>Disfruto especialmente las interfaces, la lógica de interacción, la conexión con servicios como Firebase y los retos de compatibilidad. Un ejemplo muy mío es adaptar experiencias para el navegador antiguo de una Wii U real: ahí no basta con usar lo más nuevo; hay que conocer las limitaciones y diseñar alrededor de ellas.</p>
+            <div class="developer-story-note"><span>MI FILOSOFÍA</span><b>Que se vea bien importa. Que funcione de verdad, todavía más.</b></div>
+          </section>
+
+          <section class="developer-process-card" aria-labelledby="developerProcessTitle">
+            <span class="developer-page-kicker">HOW I WORK / 02</span>
+            <h2 id="developerProcessTitle">De la idea al resultado</h2>
+            <ol class="developer-process-list">
+              <li><span>01</span><div><b>Entender</b><small>Definir qué se quiere lograr y qué necesita la persona que lo usará.</small></div></li>
+              <li><span>02</span><div><b>Construir</b><small>Crear una base funcional y conectar las piezas necesarias.</small></div></li>
+              <li><span>03</span><div><b>Probar</b><small>Revisar flujos, detectar errores y comprobar el comportamiento real.</small></div></li>
+              <li><span>04</span><div><b>Refinar</b><small>Ajustar detalles, rendimiento, compatibilidad y experiencia visual.</small></div></li>
+            </ol>
+          </section>
+        </div>
+
+        <section class="developer-toolkit-section" aria-labelledby="developerToolkitTitle">
+          <div class="developer-page-section-heading"><div><span class="developer-page-kicker">LANGUAGES & TOOLKIT / 03</span><h2 id="developerToolkitTitle">Lenguajes y tecnologías</h2><p>Herramientas que he utilizado en mis proyectos y experimentos.</p></div><span class="developer-page-section-number">10+</span></div>
+          <div class="developer-toolkit-grid">
+            <article class="developer-tool-card"><span>01 / FRONTEND</span><h3>La web, desde la base</h3><div class="developer-tool-chips"><b>HTML5</b><b>CSS3</b><b>JavaScript</b><b>JavaScript ES5</b></div><p>Estructura, estilos, interacciones y adaptación de interfaces a distintos tamaños y navegadores.</p></article>
+            <article class="developer-tool-card"><span>02 / DATA & SERVICES</span><h3>Datos y funcionalidades</h3><div class="developer-tool-chips"><b>Firebase Authentication</b><b>Realtime Database</b><b>Firestore</b><b>PHP</b></div><p>Autenticación, persistencia, flujos conectados y endpoints de apoyo para proyectos web.</p></article>
+            <article class="developer-tool-card"><span>03 / TOOLS & COMPATIBILITY</span><h3>Construir y conectar</h3><div class="developer-tool-chips"><b>Git</b><b>GitHub</b><b>XMLHttpRequest</b><b>Legacy WebKit</b><b>C++ / Aroma*</b></div><p>Control de versiones y soluciones para entornos específicos, incluyendo experimentos de integración con Wii U.</p><small>*C++ / Aroma aparece como parte de exploraciones e integraciones experimentales del ecosistema Wii U.</small></article>
+          </div>
+        </section>
+
+        <section class="developer-projects-section" id="developerProjects" aria-labelledby="developerProjectsTitle">
+          <div class="developer-page-section-heading"><div><span class="developer-page-kicker">SELECTED WORK / 04</span><h2 id="developerProjectsTitle">Proyectos que cuentan mi historia</h2><p>Cada uno me ha enseñado algo distinto sobre diseño, lógica y resolución de problemas.</p></div><span class="developer-page-section-number">04</span></div>
+          <div class="developer-projects-grid">
+            <article class="developer-work-card"><div class="developer-work-top"><span>01</span><small>PERSONAL PORTAL</small></div><h3>Makii Portfolio</h3><p>Un portal personal para presentar mi trabajo y reunir herramientas para clientes: perfil, contactos, configuración, reseñas y una experiencia de cuenta con recompensas.</p><div class="developer-work-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Firebase</span></div></article>
+            <article class="developer-work-card"><div class="developer-work-top"><span>02</span><small>SOCIAL WEB APP</small></div><h3>Makiiverse</h3><p>Una plataforma social inspirada en Miiverse, con comunidades, publicaciones, perfiles con Mii e identidad PNID/NNID. También incluye experimentos como Mii Clicker y sus rankings.</p><div class="developer-work-tags"><span>JavaScript</span><span>Firebase Auth</span><span>Realtime Database</span></div></article>
+            <article class="developer-work-card"><div class="developer-work-top"><span>03</span><small>WII U / LEGACY WEB</small></div><h3>WUT-Miiverse</h3><p>Un proyecto experimental pensado para ejecutarse en hardware Wii U real. El reto principal es trabajar con su WebKit clásico, JavaScript ES5 y controles del GamePad.</p><div class="developer-work-tags"><span>ES5</span><span>XMLHttpRequest</span><span>PHP</span><span>Aroma</span></div></article>
+            <article class="developer-work-card"><div class="developer-work-top"><span>04</span><small>CLIENT WEBSITE</small></div><h3>Noguera_Cosmetology</h3><p>Un sitio de presentación para servicios de cosmetología, con catálogo de tratamientos, galería y solicitudes de citas conectadas a Firebase.</p><div class="developer-work-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Firestore</span></div></article>
+          </div>
+          <p class="developer-project-disclaimer">Estos proyectos evolucionan continuamente. Algunas funciones son prototipos o siguen en desarrollo; la descripción distingue el trabajo realizado de las integraciones que todavía están pendientes.</p>
+        </section>
+
+        <section class="developer-offer-card" aria-labelledby="developerOfferTitle">
+          <div><span class="developer-page-kicker">LET'S BUILD SOMETHING / 05</span><h2 id="developerOfferTitle">¿Tienes una idea en mente?</h2><p>Puedo ayudarte a darle forma a un sitio web, mejorar una interfaz o convertir una necesidad concreta en una función útil.</p></div>
+          <button id="developerContactCta" type="button">Hablemos de tu proyecto <svg class="icon"><use href="#i-arrow"/></svg></button>
+        </section>
+      </main>
+
+      <footer class="developer-page-footer"><span>MAKII — WEB DEVELOPER</span><span>MADE WITH CURIOSITY <b>✦</b> AND A LOT OF DEBUGGING</span></footer>
+    </div>
+  </section>
+
+  <div class="modal-backdrop hidden profile-modal-backdrop" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileDisplayName" aria-describedby="profileDescription">
+    <section class="profile-window">
+      <button class="modal-close profile-close" data-close="profileModal" type="button" aria-label="Cerrar perfil">×</button>
+      <header class="profile-hero">
+        <span class="profile-avatar-frame"><img src="assets/sprites/profile-smile.png" alt="Avatar de cuenta"></span>
+        <div class="profile-identity">
+          <span class="profile-kicker">MAKII / CUSTOMER REWARDS</span>
+          <h2 id="profileDisplayName">Mi cuenta</h2>
+          <p id="profileDescription">Accede a tus trabajos, experiencia y beneficios.</p>
+        </div>
+        <span class="profile-presence" id="profilePresence"><i></i> ACCOUNT PORTAL</span>
+      </header>
+
+      <div class="profile-body profile-account-body">
+        <section class="profile-auth-panel" id="profileAuthPanel" aria-labelledby="profileAuthTitle">
+          <div class="profile-auth-showcase">
+            <span class="profile-auth-showcase-kicker">CUSTOMER SPACE / 01</span>
+            <h3>Tu trabajo también cuenta.</h3>
+            <p>Nos alegra tenerte aquí. Este es tu espacio para seguir creciendo con Makii.</p>
+            <div class="profile-auth-welcome" aria-label="Bienvenido a tu espacio de cliente">
+              <span class="profile-auth-welcome-icon"><img src="assets/sprites/profile-smile.png" alt="Carita sonriente de bienvenida"></span>
+              <strong>¡Qué gusto tenerte aquí!</strong>
+              <small>Tu espacio, tus proyectos y tus recompensas te esperan.</small>
+            </div>
+            <div class="profile-auth-reward-note"><strong>+100 EXP</strong><span>por cada trabajo terminado aprobado</span></div>
+            <span class="profile-auth-showcase-orbit" aria-hidden="true"></span>
+          </div>
+          <div class="profile-auth-card">
+            <div class="profile-section-heading"><span class="profile-heading-icon"><svg class="icon"><use href="#i-shield-check"/></svg></span><div><h3 id="profileAuthTitle">Entra a tu espacio</h3><small>CUENTA DE CLIENTE · MAKII REWARDS</small></div></div>
+            <p class="profile-auth-intro">Inicia sesión o crea una cuenta para acceder a tu panel personal.</p>
+            <div class="profile-auth-tabs" role="tablist" aria-label="Acceso a la cuenta">
+              <button class="profile-auth-tab is-active" type="button" data-auth-mode="login" role="tab" aria-selected="true">Iniciar sesión</button>
+              <button class="profile-auth-tab" type="button" data-auth-mode="register" role="tab" aria-selected="false">Crear cuenta</button>
+            </div>
+            <form id="profileLoginForm" class="profile-auth-form">
+              <label for="profileLoginEmail">Correo electrónico</label>
+              <input id="profileLoginEmail" name="email" type="email" autocomplete="email" maxlength="160" required placeholder="tu@correo.com">
+              <label for="profileLoginPassword">Contraseña</label>
+              <input id="profileLoginPassword" name="password" type="password" autocomplete="current-password" minlength="6" required placeholder="Tu contraseña">
+              <button class="profile-auth-submit" type="submit">Entrar a mi cuenta <svg class="icon"><use href="#i-arrow"/></svg></button>
+              <button class="profile-auth-link" id="profileForgotPassword" type="button">¿Olvidaste tu contraseña?</button>
+            </form>
+            <form id="profileRegisterForm" class="profile-auth-form" hidden>
+              <label for="profileRegisterName">Nombre para mostrar</label>
+              <input id="profileRegisterName" name="displayName" type="text" autocomplete="name" maxlength="48" minlength="2" required placeholder="Tu nombre o alias">
+              <label for="profileRegisterEmail">Correo electrónico</label>
+              <input id="profileRegisterEmail" name="email" type="email" autocomplete="email" maxlength="160" required placeholder="tu@correo.com">
+              <label for="profileRegisterPassword">Contraseña</label>
+              <input id="profileRegisterPassword" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required placeholder="Mínimo 8 caracteres">
+              <label for="profileRegisterPasswordConfirm">Confirmar contraseña</label>
+              <input id="profileRegisterPasswordConfirm" name="passwordConfirmation" type="password" autocomplete="new-password" minlength="8" maxlength="128" required placeholder="Escribe otra vez tu contraseña">
+              <button class="profile-auth-submit" type="submit">Crear mi cuenta <svg class="icon"><use href="#i-arrow"/></svg></button>
+            </form>
+            <p class="profile-auth-status" id="profileAuthStatus" role="status" aria-live="polite">Crea una cuenta o inicia sesión para acceder a tu espacio.</p>
+            <p class="profile-auth-privacy"><svg class="icon"><use href="#i-shield-check"/></svg> Tu EXP y nivel se calculan en el servidor. Nunca se aceptan cambios de puntos enviados desde el navegador.</p>
+          </div>
+        </section>
+
+        <section class="profile-account-panel" id="profileAccountPanel" hidden aria-label="Panel de cliente">
+          <div class="profile-account-toolbar">
+            <div><span class="profile-kicker profile-kicker-light">CUSTOMER DASHBOARD</span><b id="profileAccountEmail">Cuenta conectada</b></div>
+            <button class="profile-signout-button" id="profileSignOutButton" type="button">Cerrar sesión</button>
+          </div>
+          <p class="profile-auth-status profile-account-status" id="profileAccountStatus" role="status" aria-live="polite" hidden></p>
+          <div class="profile-verify-notice" id="profileVerifyNotice" hidden>
+            <svg class="icon"><use href="#i-info"/></svg>
+            <span>Verifica tu correo para poder enviar trabajos terminados y recibir EXP.</span>
+            <button id="profileCheckVerification" type="button">Ya verifiqué mi correo</button>
+            <button id="profileResendVerification" type="button">Reenviar correo</button>
+          </div>
+          <div class="profile-dashboard-grid">
+            <aside class="profile-dashboard-sidebar" aria-label="Resumen de cuenta">
+              <div class="profile-member-summary">
+                <span class="profile-member-avatar"><img src="assets/sprites/profile-smile.png" alt=""></span>
+                <strong id="profileDashboardName">Mi cuenta</strong>
+                <small id="profileDashboardEmail">Correo de la cuenta</small>
+                <span class="profile-member-status" id="profileDashboardVerification">ESTADO DE CUENTA</span>
+                <span class="profile-member-level" id="profileDashboardLevel">NIVEL 1</span>
+              </div>
+              <nav class="profile-dashboard-nav" aria-label="Secciones de mi cuenta">
+                <button type="button" class="is-active" data-profile-scroll="profileRewardsCard"><svg class="icon"><use href="#i-grid"/></svg> Resumen</button>
+                <button type="button" data-profile-scroll="profileWorksCard"><svg class="icon"><use href="#i-folder"/></svg> Mis trabajos</button>
+                <button type="button" data-profile-scroll="profileHistoryCard"><svg class="icon"><use href="#i-star"/></svg> Recompensas</button>
+              </nav>
+              <div class="profile-member-stats">
+                <div><span>Trabajos enviados</span><b id="profileWorkCount">0</b></div>
+                <div><span>Aprobados</span><b id="profileApprovedCount">0</b></div>
+                <div><span>En revisión</span><b id="profilePendingWorkCount">0</b></div>
+              </div>
+              <p class="profile-member-privacy"><svg class="icon"><use href="#i-lock"/></svg> Tus entregas y datos de cuenta son privados.</p>
+            </aside>
+            <div class="profile-dashboard-main">
+          <section class="profile-reward-card" id="profileRewardsCard" aria-labelledby="profileRewardsTitle">
+            <div class="profile-reward-topline"><span id="profileRewardsTitle">Tu progreso</span><span class="profile-level-chip" id="profileLevelChip">NIVEL 1</span></div>
+            <div class="profile-reward-stats"><div><small>EXPERIENCIA TOTAL</small><strong id="profileTotalExp">0 EXP</strong></div><div><small>PRÓXIMO NIVEL</small><strong id="profileNextLevel">NIVEL 2</strong></div></div>
+            <div class="profile-exp-track" aria-label="Progreso al siguiente nivel"><span id="profileExpBar"></span></div>
+            <div class="profile-exp-caption"><span id="profileExpProgress">0 / 100 EXP</span><span id="profileExpRemaining">100 EXP restantes</span></div>
+            <div class="profile-discount-state" id="profileDiscountState"><svg class="icon"><use href="#i-lock"/></svg><span>El beneficio de fidelidad se desbloquea al alcanzar el nivel 10.</span></div>
+          </section>
+
+          <section class="profile-workspace" id="profileWorksCard" aria-labelledby="profileWorksTitle">
+            <div class="profile-workspace-heading">
+              <div class="profile-section-heading"><span class="profile-heading-icon"><svg class="icon"><use href="#i-folder"/></svg></span><div><h3 id="profileWorksTitle">Mis trabajos terminados</h3><small>ADJUNTA UNA ENTREGA PARA REVISIÓN</small></div></div>
+              <button class="profile-add-work-button" id="profileAddWorkButton" type="button"><svg class="icon"><use href="#i-file"/></svg><span>Adjuntar trabajo</span></button>
+            </div>
+            <div class="profile-work-form-wrap" id="profileWorkFormWrap" hidden>
+              <form class="profile-work-form" id="profileWorkForm">
+                <div class="profile-form-heading"><b>Enviar trabajo terminado</b><span>SUBMISSION / REVIEW</span></div>
+                <label for="profileWorkTitle">Nombre del trabajo</label>
+                <input id="profileWorkTitle" name="title" type="text" maxlength="80" placeholder="Ej. Sitio web, aplicación o herramienta" required>
+                <label for="profileWorkDescription">Descripción breve <span>(opcional)</span></label>
+                <textarea id="profileWorkDescription" name="description" rows="3" maxlength="500" placeholder="¿Qué se terminó y qué se entregó?"></textarea>
+                <label for="profileWorkFile">Archivo del proyecto</label>
+                <input id="profileWorkFile" name="attachment" type="file" accept=".zip,.rar,.7z,.pdf,.png,.jpg,.jpeg,.webp,.gif,.mp4,.webm,.html,.css,.js,.txt" required>
+                <small class="profile-file-hint">ZIP, RAR, 7Z, PDF, imágenes, video o archivos web · Máximo 25 MB.</small>
+                <div class="profile-upload-progress" id="profileUploadProgress" hidden><span id="profileUploadProgressBar"></span></div>
+                <div class="profile-form-actions"><button class="profile-form-cancel" id="profileCancelWorkButton" type="button">Cancelar</button><button class="profile-form-submit" type="submit"><svg class="icon"><use href="#i-file"/></svg> Enviar a revisión</button></div>
+              </form>
+            </div>
+            <div class="profile-work-empty" id="profileWorkEmpty"><span class="profile-empty-icon"><svg class="icon"><use href="#i-folder"/></svg></span><div><b>Aún no has enviado trabajos.</b><small>Los trabajos aprobados otorgan 100 EXP. Cada entrega se revisa antes de acreditar puntos.</small></div></div>
+            <div class="profile-work-list" id="profileWorkList" aria-live="polite"></div>
+          </section>
+
+          <section class="profile-reward-history" id="profileHistoryCard" aria-labelledby="profileHistoryTitle">
+            <div class="profile-section-heading"><span class="profile-heading-icon"><svg class="icon"><use href="#i-star"/></svg></span><div><h3 id="profileHistoryTitle">Historial de recompensas</h3><small>REGISTRO DE MOVIMIENTOS DE EXP</small></div></div>
+            <div class="profile-history-list" id="profileRewardHistory"><p class="profile-history-empty">Todavía no hay movimientos de experiencia.</p></div>
+          </section>
+
+          
+
+          <section class="profile-admin-panel" id="profileAdminPanel" hidden aria-labelledby="profileAdminTitle">
+            <div class="profile-section-heading"><span class="profile-heading-icon"><svg class="icon"><use href="#i-shield-check"/></svg></span><div><h3 id="profileAdminTitle">Administración de recompensas</h3><small>SOLO CUENTAS CON PERMISO ADMINISTRADOR</small></div></div>
+            <div class="profile-admin-block"><div class="profile-admin-block-title"><b>Trabajos pendientes</b><span id="profilePendingCount">0 pendientes</span></div><div id="profileAdminWorkList" class="profile-admin-work-list"><p class="profile-history-empty">No hay trabajos pendientes.</p></div></div>
+            <div class="profile-admin-block"><div class="profile-admin-block-title"><b>Registrar patrocinio verificado</b><span>25–50 EXP</span></div>
+              <form id="profileSponsorGrantForm" class="profile-sponsor-form">
+                <label for="profileSponsorUid">UID de la cuenta beneficiaria</label><input id="profileSponsorUid" type="text" maxlength="128" required placeholder="UID de Firebase Authentication">
+                <label for="profileSponsorReference">Referencia única del patrocinio</label><input id="profileSponsorReference" type="text" maxlength="100" required placeholder="Ej. recibo-2026-001">
+                <label for="profileSponsorExp">EXP a otorgar</label><input id="profileSponsorExp" type="number" min="25" max="50" step="1" value="25" required>
+                <label for="profileSponsorNote">Nota de verificación</label><input id="profileSponsorNote" type="text" maxlength="180" required placeholder="Pago comprobado / patrocinio recibido">
+                <button class="profile-form-submit" type="submit">Confirmar patrocinio y otorgar EXP</button>
+              </form>
+            </div>
+            <p class="profile-auth-status" id="profileAdminStatus" role="status" aria-live="polite"></p>
+          </section>
+            </div>
+          </div>
+        </section>
+      </div>
+      <footer class="profile-footer"><span>MAKII / CUSTOMER REWARDS</span><span>EXPERIENCE · TRUST · REWARDS <b>✦</b></span></footer>
+    </section>
+  </div>
+
+  <section class="payment-methods-page hidden" id="paymentMethodsPage" aria-labelledby="paymentMethodsTitle" aria-describedby="paymentMethodsDescription">
+    <div class="payment-methods-page-inner">
+      <header class="payment-methods-page-header">
+        <button class="payment-page-back" id="closePaymentMethodsPage" data-close="paymentMethodsPage" type="button" aria-label="Volver al portal">
+          <svg class="icon"><use href="#i-arrow"/></svg><span>Volver al portal</span>
+        </button>
+        <div class="payment-page-heading">
+          <span>MAKII / WALLET</span>
+          <h1 id="paymentMethodsTitle">Métodos de pago</h1>
+          <p id="paymentMethodsDescription">Administra los métodos que usarás para pagar tus trabajos y beneficios.</p>
+        </div>
+      </header>
+      <div class="payment-methods-body">
+        <div class="payment-auth-gate" id="paymentAuthGate" aria-live="polite">
+          <span class="payment-auth-gate-icon"><svg class="icon"><use href="#i-lock"/></svg></span>
+          <h3>Inicia sesión para abrir tu wallet</h3>
+          <p>Tus métodos de pago están vinculados a tu cuenta. Entra a tu Perfil de usuario para iniciar sesión o crear una cuenta.</p>
+          <button type="button" id="openProfileFromPayments">Ir a Perfil de usuario <svg class="icon"><use href="#i-arrow"/></svg></button>
+        </div>
+        <section class="profile-payments-card" id="profilePaymentsCard" hidden aria-labelledby="profilePaymentsTitle">
+            <div class="profile-section-heading profile-payments-heading">
+              <span class="profile-heading-icon"><svg class="icon"><use href="#i-card"/></svg></span>
+              <div><h3 id="profilePaymentsTitle">Métodos de pago</h3><small>WALLET / PAGOS DE TRABAJOS Y BENEFICIOS</small></div>
+              <span class="profile-payments-secure"><svg class="icon"><use href="#i-shield-check"/></svg> SEGURO</span>
+            </div>
+            <p class="profile-payments-intro">Elige entre los métodos disponibles para pagar trabajos y utilizar tus beneficios. Los datos sensibles de tarjeta se gestionan directamente con el proveedor de pagos; Makii no guarda el número completo ni el CVV.</p>
+            <div class="profile-payment-methods" aria-label="Métodos de pago disponibles">
+              <article class="profile-payment-method-card" aria-label="PayPal">
+                <span class="profile-payment-method-logo paypal" aria-hidden="true">
+                  <svg viewBox="0 0 64 48" focusable="false"><text x="6" y="39" class="paypal-back">P</text><text x="18" y="34" class="paypal-front">P</text></svg>
+                </span>
+              </article>
+              <button class="profile-payment-method-card profile-payment-method-button" type="button" data-open-card-setup data-card-brand="mastercard" aria-label="Agregar una tarjeta Mastercard">
+                <span class="profile-payment-method-logo mastercard" aria-hidden="true">
+                  <svg viewBox="0 0 72 48" focusable="false"><circle cx="27" cy="24" r="18" fill="#EB001B"/><circle cx="45" cy="24" r="18" fill="#F79E1B"/><path d="M36 10.7a18 18 0 0 1 0 26.6 18 18 0 0 1 0-26.6Z" fill="#FF5F00"/></svg>
+                </span>
+              </button>
+              <article class="profile-payment-method-card" aria-label="Transferencia bancaria SPEI">
+                <span class="profile-payment-method-logo spei" aria-hidden="true">
+                  <svg viewBox="0 0 64 48" focusable="false"><path d="M7 17 32 5l25 12v4H7zm4 6h6v15h-6zm13 0h6v15h-6zm13 0h6v15h-6zm13 0h6v15h-6zM7 41h50v4H7z" fill="currentColor"/><path d="M4 45h56" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </span>
+              </article>
+              <a class="profile-payment-method-card profile-payment-method-link" href="https://www.freelancer.com/" target="_blank" rel="noopener noreferrer" aria-label="Freelancer.com">
+                <span class="profile-payment-method-logo freelancer" aria-hidden="true"><svg viewBox="0 0 64 48" focusable="false"><path d="M13 37 25 8h9l-5 12h18l-4 9H25l-3 8z" fill="currentColor"/><path d="m42 8 9 0-4 9h-9z" fill="currentColor" opacity=".65"/></svg></span>
+              </a>
+              <button class="profile-payment-method-card profile-payment-method-button" type="button" data-open-card-setup data-card-brand="visa" aria-label="Agregar una tarjeta Visa">
+                <span class="profile-payment-method-logo visa" aria-hidden="true">VISA</span>
+              </button>
+            </div>
+            <div class="profile-saved-cards" id="profileSavedCards" aria-live="polite">
+              <div class="profile-payment-empty" id="profilePaymentEmpty"><span class="profile-payment-empty-icon"><svg class="icon"><use href="#i-card"/></svg></span><div><b>Aún no tienes tarjetas guardadas.</b><small>Cuando vincules una Visa o Mastercard, aparecerá aquí.</small></div></div>
+            </div>
+            <p class="profile-payment-status" id="profilePaymentStatus" role="status" aria-live="polite">Las tarjetas se vinculan mediante Stripe cuando se configure la cuenta de cobro.</p>
+            <button class="profile-add-payment-button" id="profileAddCardButton" type="button"><svg class="icon"><use href="#i-plus"/></svg> Agregar tarjeta</button>
+
+            <p class="profile-payments-footnote"><svg class="icon"><use href="#i-lock"/></svg> Puedes quitar una tarjeta guardada cuando quieras. Ningún cobro se inicia desde esta pantalla.</p>
+          </section>
+      </div>
+      <footer class="payment-methods-page-footer"><span>MAKII / WALLET</span><span>PAYMENTS · SECURITY <b>✦</b></span></footer>
+    </div>
+  </section>
+
+  <section class="card-setup-page hidden" id="cardSetupPage" aria-labelledby="cardSetupPageTitle">
+    <div class="card-setup-page-inner">
+      <header class="card-setup-page-header">
+        <button class="payment-page-back" id="closeCardSetupPage" type="button" aria-label="Volver a métodos de pago">
+          <svg class="icon"><use href="#i-arrow"/></svg><span>Volver a métodos de pago</span>
+        </button>
+        <div class="card-setup-page-heading">
+          <span>MAKII / WALLET</span>
+          <h1 id="cardSetupPageTitle">Agregar tarjeta</h1>
+          <p>Completa los datos para vincular tu método de pago de forma segura.</p>
+        </div>
+      </header>
+      <main class="card-setup-page-main">
+        <div class="card-setup-page-panel">
+            <div class="profile-card-form-wrap" id="profileCardFormWrap" hidden>
+              <form id="profileCardForm" class="profile-card-form" autocomplete="on" novalidate>
+                <div class="profile-card-form-heading"><b id="profileCardFormTitle">Agregar tarjeta</b><span id="profileCardFormBrand">VISA · MASTERCARD</span></div>
+                <div class="profile-card-fields">
+                  <label class="profile-card-field profile-card-holder-field" for="profileCardholderName">
+                    <span>NOMBRE DEL TITULAR</span>
+                    <input id="profileCardholderName" name="cardholderName" type="text" autocomplete="cc-name" maxlength="100" placeholder="Nombre como aparece en la tarjeta" required>
+                  </label>
+                  <div class="profile-card-field">
+                    <label for="profileStripeCardNumber"><span>NÚMERO DE TARJETA</span></label>
+                    <div class="profile-stripe-field" id="profileStripeCardNumber" aria-label="Número de tarjeta">
+                      <span class="profile-stripe-placeholder">1234 1234 1234 1234</span>
+                    </div>
+                  </div>
+                  <div class="profile-card-field-row">
+                    <div class="profile-card-field">
+                      <label for="profileStripeCardExpiry"><span>FECHA DE VENCIMIENTO (MM/AA)</span></label>
+                      <div class="profile-stripe-field" id="profileStripeCardExpiry" aria-label="Fecha de vencimiento">
+                        <span class="profile-stripe-placeholder">MM/AA</span>
+                      </div>
+                    </div>
+                    <div class="profile-card-field profile-card-cvc-field">
+                      <label for="profileStripeCardCvc"><span>CVC</span></label>
+                      <div class="profile-stripe-field" id="profileStripeCardCvc" aria-label="Código de seguridad">
+                        <span class="profile-stripe-placeholder">CVC</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <label class="profile-payment-consent"><input id="profileFuturePaymentConsent" type="checkbox" required><span>Autorizo guardar esta tarjeta para futuros pagos. Antes de cada cobro se me mostrará el trabajo y el importe para que confirme la operación.</span></label>
+                <p class="profile-card-form-note" id="profileCardFormNote">Los datos de tarjeta se capturan en campos seguros de Stripe. Nunca se guardan en Makii ni en Firebase.</p>
+                <div class="profile-form-actions"><button class="profile-form-cancel" id="profileCancelCardButton" type="button">Cancelar</button><button class="profile-form-submit" id="profileSaveCardButton" type="submit" disabled>Guardar tarjeta</button></div>
+              </form>
+            </div>
+        </div>
+      </main>
+      <footer class="card-setup-page-footer"><span>MAKII / WALLET</span><span>SECURE CARD SETUP <b>✦</b></span></footer>
+    </div>
+  </section>
+
+  <section class="contacts-page hidden" id="contacto" aria-labelledby="contactsPageTitle" aria-describedby="contactsPageDescription">
+    <div class="contacts-page-inner">
+      <header class="contacts-page-header">
+        <button class="contacts-page-back" id="closeContactsPage" type="button" aria-label="Volver al portal">
+          <svg class="icon"><use href="#i-arrow"/></svg><span>Volver al portal</span>
+        </button>
+        <div class="contacts-page-heading">
+          <span>MAKII / CONTACT & SOCIAL</span>
+          <h1 id="contactsPageTitle">Contactos</h1>
+          <p id="contactsPageDescription">Encuéntrame en mis canales de contacto y redes sociales.</p>
+        </div>
+      </header>
+
+      <main class="contacts-page-main">
+        <section class="contacts-method-group" aria-labelledby="contactsDirectTitle">
+          <div class="contacts-group-heading"><span>01</span><h2 id="contactsDirectTitle">CONTACTO DIRECTO</h2></div>
+          <div class="contacts-method-grid" aria-label="Canales de contacto directo">
+            <a class="contacts-method-button" href="https://wa.me/523326154635" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp, abrir canal de contacto">
+              <svg class="contacts-method-logo whatsapp" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><circle cx="48" cy="48" r="40" fill="#25D366"/><path fill="#fff" d="M34.8 25.5c-1.2-2.3-2.4-2.4-3.5-2.4h-2.8c-1 0-2.5.4-3.8 1.9s-5 4.9-5 11.8 5.1 13.7 5.8 14.6c.7.9 9.9 15.8 24.4 21.4 12.1 4.7 14.6 3.7 17.2 3.5 2.6-.2 8.3-3.3 9.5-6.6 1.2-3.2 1.2-6 .8-6.6-.3-.6-1.3-1-2.7-1.7s-8.3-4.1-9.6-4.6c-1.3-.5-2.3-.7-3.3.7-1 1.5-3.7 4.6-4.6 5.5-.8.9-1.7 1.1-3.1.4-1.4-.7-5.8-2.1-11-6.8-4.1-3.6-6.8-8.1-7.6-9.5-.8-1.5-.1-2.3.7-3 .7-.7 1.5-1.7 2.3-2.5.8-.9 1-1.5 1.4-2.5.5-1 .2-1.8-.1-2.5-.3-.7-3.1-7.6-4.2-10.4Z" transform="translate(4 2) scale(.86)"/></svg>
+            </a>
+            <a class="contacts-method-button" href="https://m.me/61592681399724" target="_blank" rel="noopener noreferrer" aria-label="Messenger, abrir canal de contacto">
+              <svg class="contacts-method-logo messenger" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><defs><linearGradient id="contactMessengerGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00C6FF"/><stop offset="1" stop-color="#006AFF"/></linearGradient></defs><path fill="url(#contactMessengerGradient)" d="M48 7C24.8 7 7 24 7 45.1c0 11.7 5.8 22.1 14.9 29v14.8l14-7.7c3.8 1 7.8 1.5 12.1 1.5 23.2 0 41-17 41-37.6S71.2 7 48 7Z"/><path fill="#fff" d="m25 56 18-19 10.5 8.2L70 36 52 55l-10.5-8.1z"/></svg>
+            </a>
+            <a class="contacts-method-button" href="mailto:makiideveloper@gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Gmail, abrir canal de contacto">
+              <svg class="contacts-method-logo gmail" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><path fill="#4285F4" d="M15 27v44h12V40l21 16 21-16v31h12V27c0-7-8-11-14-6L48 38 29 21c-6-5-14-1-14 6Z"/><path fill="#EA4335" d="M15 27c0-7 8-11 14-6l19 17-8 9-25-20Z"/><path fill="#34A853" d="M69 40v31h12V27L69 40Z"/><path fill="#FBBC04" d="M27 40v31H15V27l12 13Z"/><path fill="#C5221F" d="m48 38 8 7-8 6-8-6z"/></svg>
+            </a>
+            <a class="contacts-method-button" href="https://www.freelancer.com/u/makiidev?sb=t" target="_blank" rel="noopener noreferrer" aria-label="Freelancer.com, abrir canal de contacto">
+              <svg class="contacts-method-logo freelancer" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><path fill="#29B2FE" d="M21 75 42 18h18l-9 24h31l-8 17H45l-7 16z"/><path fill="#1686D9" d="m66 18 17 0-8 17H58z"/></svg>
+            </a>
+          </div>
+        </section>
+
+        <section class="contacts-method-group contacts-social-group" aria-labelledby="contactsSocialTitle">
+          <div class="contacts-group-heading"><span>02</span><h2 id="contactsSocialTitle">REDES</h2></div>
+          <div class="contacts-method-grid" aria-label="Redes sociales">
+            <a class="contacts-method-button" href="https://youtube.com/@makii-t2t?si=9scStwFt4AdqCluO" target="_blank" rel="noopener noreferrer" aria-label="YouTube, abrir perfil social">
+              <svg class="contacts-method-logo youtube" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><path fill="#FF0033" d="M86 30.5a10 10 0 0 0-7-7C72.8 21.8 48 21.8 48 21.8s-24.8 0-31 1.7a10 10 0 0 0-7 7C8.3 36.7 8.3 48 8.3 48s0 11.3 1.7 17.5a10 10 0 0 0 7 7c6.2 1.7 31 1.7 31 1.7s24.8 0 31-1.7a10 10 0 0 0 7-7C87.7 59.3 87.7 48 87.7 48s0-11.3-1.7-17.5Z"/><path fill="#fff" d="m40 62 21-14-21-14z"/></svg>
+            </a>
+            <a class="contacts-method-button" href="https://www.facebook.com/share/1DG5DQvm7t/" target="_blank" rel="noopener noreferrer" aria-label="Facebook, abrir perfil social">
+              <svg class="contacts-method-logo facebook" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><path fill="#1877F2" d="M48 7a41 41 0 1 0 0 82 41 41 0 0 0 0-82Z"/><path fill="#fff" d="M53.5 76V51.2h8.3l1.2-9.7h-9.5v-6.2c0-2.8.8-4.7 4.8-4.7h5.1v-8.7c-.9-.1-4-.4-7.6-.4-7.5 0-12.6 4.6-12.6 13v7h-8.4v9.7h8.4V76h10.3Z"/></svg>
+            </a>
+            <a class="contacts-method-button" href="https://github.com/BaseData64" target="_blank" rel="noopener noreferrer" aria-label="GitHub, abrir perfil social">
+              <svg class="contacts-method-logo github" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><path fill="#171515" d="M48 8C25.9 8 8 25.9 8 48c0 17.7 11.5 32.7 27.5 38 2 .4 2.7-.9 2.7-1.9v-7.3c-11.2 2.4-13.6-4.7-13.6-4.7-1.8-4.6-4.5-5.8-4.5-5.8-3.7-2.5.3-2.5.3-2.5 4.1.3 6.2 4.2 6.2 4.2 3.6 6.2 9.5 4.4 11.8 3.3.4-2.6 1.4-4.4 2.6-5.4-8.9-1-18.2-4.5-18.2-19.8 0-4.4 1.6-8 4.2-10.9-.4-1-.2-5.1.4-9.1 0 0 3.4-1.1 11.1 4.2a38.5 38.5 0 0 1 20.2 0c7.7-5.3 11.1-4.2 11.1-4.2.6 4 .8 8.1.4 9.1 2.6 2.9 4.2 6.5 4.2 10.9 0 15.3-9.3 18.8-18.2 19.8 1.4 1.2 2.7 3.5 2.7 7v10.7c0 1 .7 2.3 2.7 1.9C76.5 80.7 88 65.7 88 48 88 25.9 70.1 8 48 8Z"/></svg>
+            </a>
+            <a class="contacts-method-button" href="https://www.instagram.com/hern-noguera?lqvp=Y214MmxxM3F3NDZy" target="_blank" rel="noopener noreferrer" aria-label="Instagram, abrir perfil social">
+              <svg class="contacts-method-logo instagram" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><defs><linearGradient id="contactInstagramGradient" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FFB900"/><stop offset=".45" stop-color="#FF3040"/><stop offset="1" stop-color="#8A3AB9"/></linearGradient></defs><rect x="10" y="10" width="76" height="76" rx="22" fill="url(#contactInstagramGradient)"/><rect x="27" y="27" width="42" height="42" rx="13" fill="none" stroke="#fff" stroke-width="6"/><circle cx="48" cy="48" r="10" fill="none" stroke="#fff" stroke-width="6"/><circle cx="65" cy="31" r="4" fill="#fff"/></svg>
+            </a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="contacts-page-footer"><span>MAKII / CONTACTS</span><span>DIRECT CONTACT · SOCIAL <b>✦</b></span></footer>
+    </div>
+  </section>
+
+  <section class="reviews-page hidden" id="reviewsPage" aria-labelledby="reviewsPageTitle" aria-describedby="reviewsPageDescription">
+    <div class="reviews-page-inner">
+      <header class="reviews-page-header">
+        <button class="reviews-page-back" id="closeReviewsPage" type="button" aria-label="Volver al portal">
+          <svg class="icon"><use href="#i-arrow"/></svg><span>Volver al portal</span>
+        </button>
+        <div class="reviews-page-heading">
+          <span>MAKII / CLIENT FEEDBACK</span>
+          <h1 id="reviewsPageTitle">Reseñas</h1>
+          <p id="reviewsPageDescription">Opiniones y experiencias de clientes que han trabajado conmigo.</p>
+        </div>
+      </header>
+
+      <main class="reviews-page-main">
+        <section class="reviews-overview-card" aria-label="Resumen de reseñas">
+          <span class="reviews-overview-icon" aria-hidden="true"><svg class="icon"><use href="#i-chat"/></svg></span>
+          <div class="reviews-overview-copy">
+            <b>Experiencias de clientes</b>
+            <small>Comentarios compartidos con autorización.</small>
+          </div>
+          <div class="reviews-overview-count"><strong id="reviewCount">00</strong><small>OPINIONES</small></div>
+        </section>
+
+        <section class="reviews-list-section" aria-labelledby="reviewsPublishedTitle">
+          <div class="reviews-section-heading"><span>01</span><h2 id="reviewsPublishedTitle">OPINIONES PUBLICADAS</h2></div>
+          <div class="review-empty" id="reviewEmpty">
+            <span class="review-empty-icon"><svg class="icon"><use href="#i-chat"/></svg></span>
+            <div><b>Aún no hay reseñas publicadas.</b><p>Los testimonios aparecerán aquí cuando un cliente autorice su publicación.</p></div>
+            <span class="empty-stamp">お客様の声</span>
+          </div>
+          <div class="review-list" id="reviewList" aria-live="polite"></div>
+        </section>
+
+        <section class="reviews-share-section" aria-labelledby="reviewsShareTitle">
+          <div class="reviews-section-heading"><span>02</span><h2 id="reviewsShareTitle">COMPARTE TU EXPERIENCIA</h2></div>
+          <div class="reviews-share-card">
+            <div class="reviews-share-copy"><b>¿Ya trabajaste conmigo?</b><p>Tu opinión puede ayudar a otras personas a conocer cómo es colaborar en un proyecto.</p></div>
+            <button class="reviews-action-button" id="showReviewForm" type="button">Dejar una reseña <svg class="icon"><use href="#i-arrow"/></svg></button>
+          </div>
+          <form class="review-form hidden" id="reviewForm">
+            <div class="form-title"><b>Comparte tu experiencia</b><button class="close-form" id="closeReviewForm" type="button" aria-label="Cerrar formulario">×</button></div>
+            <label for="reviewName">Nombre o alias autorizado<input id="reviewName" maxlength="50" placeholder="Ej. Cliente de proyecto" required></label>
+            <label for="reviewText">Tu experiencia<textarea id="reviewText" rows="4" maxlength="400" placeholder="¿Cómo fue trabajar conmigo?" required></textarea></label>
+            <p class="form-note">Formulario de demostración: al enviarlo, la opinión se añade únicamente a esta vista del navegador. Todavía no se publica en internet ni modifica niveles o recompensas.</p>
+            <button class="reviews-submit-button" type="submit">Añadir vista previa <svg class="icon"><use href="#i-arrow"/></svg></button>
+          </form>
+        </section>
+      </main>
+
+      <footer class="reviews-page-footer"><span>MAKII / REVIEWS</span><span>CLIENT EXPERIENCE · FEEDBACK <b>✦</b></span></footer>
+    </div>
+  </section>
+
+  <section class="user-settings-page hidden" id="userSettingsPage" aria-labelledby="userSettingsTitle" aria-describedby="userSettingsDescription">
+    <div class="user-settings-inner">
+      <header class="user-settings-header">
+        <button class="user-settings-back" id="closeUserSettingsPage" type="button" aria-label="Volver al portal">
+          <svg class="icon"><use href="#i-arrow"/></svg><span>Volver al portal</span>
+        </button>
+        <div class="user-settings-heading">
+          <span>MAKII / USER PREFERENCES</span>
+          <h1 id="userSettingsTitle">Configuración</h1>
+          <p id="userSettingsDescription">Personaliza cómo se comporta el portal mientras navegas.</p>
+        </div>
+      </header>
+
+      <main class="user-settings-main">
+        <section class="user-settings-group" aria-labelledby="settingsAppearanceTitle">
+          <div class="user-settings-group-heading"><span>01</span><h2 id="settingsAppearanceTitle">APARIENCIA Y ACCESIBILIDAD</h2></div>
+          <div class="user-settings-grid">
+            <div class="user-setting-card">
+              <span class="user-setting-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h3l2-7 4 14 2-7h5"/></svg></span>
+              <div class="user-setting-copy"><b>Reducir animaciones</b><small>Disminuye movimientos, transiciones y efectos decorativos.</small></div>
+              <label class="switch-control user-setting-switch" for="reduceMotionSetting"><input type="checkbox" id="reduceMotionSetting"><span class="switch-track" aria-hidden="true"></span><span class="sr-only">Reducir animaciones</span></label>
+            </div>
+            <div class="user-setting-card">
+              <span class="user-setting-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>
+              <div class="user-setting-copy"><b>Bordes más visibles</b><small>Refuerza los contornos de botones y controles para distinguirlos mejor.</small></div>
+              <label class="switch-control user-setting-switch" for="visibleBordersSetting"><input type="checkbox" id="visibleBordersSetting"><span class="switch-track" aria-hidden="true"></span><span class="sr-only">Bordes más visibles</span></label>
+            </div>
+          </div>
+        </section>
+
+        <section class="user-settings-group" aria-labelledby="settingsNavigationTitle">
+          <div class="user-settings-group-heading"><span>02</span><h2 id="settingsNavigationTitle">NAVEGACIÓN</h2></div>
+          <div class="user-settings-grid">
+            <div class="user-setting-card">
+              <span class="user-setting-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg></span>
+              <div class="user-setting-copy"><b>Abrir enlaces externos en otra pestaña</b><small>Evita salir del portal cuando visites enlaces de otras páginas.</small></div>
+              <label class="switch-control user-setting-switch" for="externalLinksSetting"><input type="checkbox" id="externalLinksSetting"><span class="switch-track" aria-hidden="true"></span><span class="sr-only">Abrir enlaces externos en otra pestaña</span></label>
+            </div>
+          </div>
+        </section>
+
+        <section class="user-settings-group" aria-labelledby="settingsRegionTitle">
+          <div class="user-settings-group-heading"><span>03</span><h2 id="settingsRegionTitle">IDIOMA Y REGIÓN</h2></div>
+          <div class="user-settings-grid">
+            <button class="user-setting-card user-setting-action" id="openLanguageSettings" type="button">
+              <span class="user-setting-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.7 5.7 3.7 9s-1.1 6.3-3.7 9c-2.6-2.7-3.7-5.7-3.7-9s1.1-6.3 3.7-9Z"/></svg></span>
+              <span class="user-setting-copy"><b>Idioma</b><small>Español está activo. La traducción al inglés está en preparación.</small></span>
+              <svg class="user-setting-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+            </button>
+            <div class="user-setting-card user-setting-country-card">
+              <span class="user-setting-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg></span>
+              <div class="user-setting-copy"><label for="residenceCountrySetting"><b>País de residencia</b></label><small>Guarda una preferencia regional en este navegador.</small>
+                <select class="user-setting-select" id="residenceCountrySetting" aria-describedby="residenceCountryNote">
+                  <option value="">Selecciona un país</option>
+                  <option value="MX">México</option><option value="US">Estados Unidos</option><option value="CA">Canadá</option>
+                  <option value="ES">España</option><option value="CO">Colombia</option><option value="AR">Argentina</option>
+                  <option value="CL">Chile</option><option value="PE">Perú</option><option value="BR">Brasil</option>
+                  <option value="JP">Japón</option><option value="GB">Reino Unido</option><option value="DE">Alemania</option>
+                  <option value="FR">Francia</option><option value="IT">Italia</option><option value="OTHER">Otro país</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <p class="user-settings-inline-note" id="residenceCountryNote">Este dato se guarda localmente; todavía no modifica la información de facturación ni la de tu cuenta.</p>
+        </section>
+
+        <section class="user-settings-group" aria-labelledby="settingsAccountTitle">
+          <div class="user-settings-group-heading"><span>04</span><h2 id="settingsAccountTitle">CUENTA, PAGOS Y RECOMPENSAS</h2></div>
+          <div class="user-settings-grid">
+            <button class="user-setting-card user-setting-action" id="managePaymentMethodsFromSettings" type="button">
+              <span class="user-setting-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="M3 9h18M6 15h4"/></svg></span>
+              <span class="user-setting-copy"><b>Cambiar o borrar método de pago</b><small>Abre tu wallet para administrar tarjetas y métodos vinculados.</small></span>
+              <svg class="user-setting-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+            </button>
+            <button class="user-setting-card user-setting-action" id="openAgeConfirmationFromSettings" type="button">
+              <span class="user-setting-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8 20 6v5.2c0 5-3.1 8.2-8 10.1-4.9-1.9-8-5.1-8-10.1V6z"/><path d="m8.2 12.1 2.4 2.4 5.2-5.2"/></svg></span>
+              <span class="user-setting-copy"><b>Confirmar edad</b><small id="ageDeclarationSummary">Registra una declaración personal de edad.</small></span>
+              <svg class="user-setting-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+            </button>
+            <button class="user-setting-card user-setting-action" id="openRewardsFromSettings" type="button">
+              <span class="user-setting-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2.5 2.9 6 6.6 1-4.8 4.7 1.1 6.6-5.8-3.1-5.8 3.1 1.1-6.6-4.8-4.7 6.6-1z"/></svg></span>
+              <span class="user-setting-copy"><b>Niveles y recompensas</b><small>Consulta tu EXP, progreso, beneficios e historial.</small></span>
+              <svg class="user-setting-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+            </button>
+            <button class="user-setting-card user-setting-action" id="openProfileFromSettings" type="button">
+              <span class="user-setting-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.4 3.1-5.2 7-5.2s6.3 1.8 7 5.2"/></svg></span>
+              <span class="user-setting-copy"><b>Mi cuenta y perfil</b><small>Abre tu perfil para administrar tu cuenta y tus datos.</small></span>
+              <svg class="user-setting-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+            </button>
+            <button class="user-setting-card user-setting-action" id="openTermsFromSettings" type="button">
+              <span class="user-setting-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 2.8h8l5 5v13.4H6z"/><path d="M14 2.8v5h5M9 13h7M9 16.5h7"/></svg></span>
+              <span class="user-setting-copy"><b>Términos y condiciones</b><small>Consulta el estado de la documentación del portal.</small></span>
+              <svg class="user-setting-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+            </button>
+            <button class="user-setting-card user-setting-action" id="resetUserSettings" type="button">
+              <span class="user-setting-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2.2 5.5"/><path d="M4 4v7h7"/></svg></span>
+              <span class="user-setting-copy"><b>Restablecer preferencias</b><small>Restaura los ajustes locales de apariencia, navegación y región.</small></span>
+              <svg class="user-setting-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </section>
+
+        <section class="user-settings-group" aria-labelledby="settingsSupportTitle">
+          <div class="user-settings-group-heading"><span>05</span><h2 id="settingsSupportTitle">AYUDA Y COMENTARIOS</h2></div>
+          <div class="user-settings-grid">
+            <button class="user-setting-card user-setting-action" id="openHelpFromSettings" type="button">
+              <span class="user-setting-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M9.4 9a2.7 2.7 0 1 1 4.5 2c-1.2 1-1.9 1.5-1.9 3M12 17.5h.01"/></svg></span>
+              <span class="user-setting-copy"><b>Ayuda</b><small>Abre la guía del portal y sus funciones.</small></span>
+              <svg class="user-setting-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+            </button>
+            <button class="user-setting-card user-setting-action" id="openFeedbackFromSettings" type="button">
+              <span class="user-setting-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4.5h16a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5h-8l-5.5 3v-3H4A1.5 1.5 0 0 1 2.5 16V6A1.5 1.5 0 0 1 4 4.5Z"/><path d="M7 9h10M7 13h7"/></svg></span>
+              <span class="user-setting-copy"><b>Enviar comentarios</b><small>Comparte una idea, sugerencia o problema con Makii.</small></span>
+              <svg class="user-setting-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </section>
+
+        <p class="user-settings-note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg> Las preferencias de interfaz y región se guardan en este navegador. La declaración de edad, si se registra, no es una verificación documental. Los datos de cuenta y pagos se administran por separado.</p>
+      </main>
+
+      <footer class="user-settings-footer"><span>MAKII / SETTINGS</span><span>PERSONAL PREFERENCES · LOCAL <b>✦</b></span></footer>
+    </div>
+  </section>
+
+  <div class="modal-backdrop hidden settings-dialog-backdrop" id="settingsLanguageModal" role="dialog" aria-modal="true" aria-labelledby="settingsLanguageTitle">
+    <section class="settings-dialog-window">
+      <button class="modal-close" data-close="settingsLanguageModal" type="button" aria-label="Cerrar">×</button>
+      <span class="settings-dialog-kicker">MAKII / LANGUAGE</span>
+      <h2 id="settingsLanguageTitle">Idioma del portal</h2>
+      <p>El portal funciona actualmente en español. La traducción completa al inglés todavía está en preparación.</p>
+      <div class="settings-language-option is-current"><span><b>Español</b><small>Idioma disponible</small></span><strong>ACTIVO</strong></div>
+      <div class="settings-language-option is-disabled"><span><b>English</b><small>La traducción todavía no está disponible</small></span><strong>PRÓXIMAMENTE</strong></div>
+      <p class="settings-dialog-note">No se cambiará el idioma a medias: cuando esté lista la traducción completa, podrás elegirlo desde aquí.</p>
+    </section>
+  </div>
+
+  <div class="modal-backdrop hidden settings-dialog-backdrop" id="settingsTermsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTermsTitle">
+    <section class="settings-dialog-window settings-terms-window">
+      <button class="modal-close" data-close="settingsTermsModal" type="button" aria-label="Cerrar">×</button>
+      <span class="settings-dialog-kicker">MAKII / LEGAL</span>
+      <h2 id="settingsTermsTitle">Términos y condiciones</h2>
+      <span class="settings-dialog-status">DOCUMENTO EN PREPARACIÓN</span>
+      <p>Los términos y condiciones oficiales todavía no se han publicado en este portal.</p>
+      <p>Antes de habilitar su aceptación, se deberá definir y revisar el alcance de los servicios, cotizaciones, entregas, revisiones, pagos, cancelaciones, reembolsos, tratamiento de datos y canales de atención.</p>
+      <p class="settings-dialog-note">Esta pantalla es informativa. Abrirla no significa que aceptes un contrato ni registra ninguna aceptación legal.</p>
+    </section>
+  </div>
+
+  <div class="modal-backdrop hidden settings-dialog-backdrop" id="settingsAgeModal" role="dialog" aria-modal="true" aria-labelledby="settingsAgeTitle">
+    <section class="settings-dialog-window">
+      <button class="modal-close" data-close="settingsAgeModal" type="button" aria-label="Cerrar">×</button>
+      <span class="settings-dialog-kicker">MAKII / AGE DECLARATION</span>
+      <h2 id="settingsAgeTitle">Confirmar edad</h2>
+      <p>Declara que cumples la edad mínima aplicable para contratar los servicios que solicites en tu país.</p>
+      <label class="settings-age-check"><input type="checkbox" id="settingsAgeDeclarationCheck"><span>Confirmo que cumplo la edad mínima requerida para contratar servicios en mi país.</span></label>
+      <p class="settings-dialog-note">Esta es una declaración personal guardada en este navegador. No solicita tu fecha de nacimiento ni verifica documentalmente tu edad.</p>
+      <div class="settings-dialog-actions"><button class="settings-dialog-secondary" type="button" data-close="settingsAgeModal">Cancelar</button><button class="settings-dialog-primary" type="button" id="saveAgeDeclarationButton">Guardar declaración</button></div>
+      <p class="settings-dialog-feedback" id="settingsAgeFeedback" role="status" aria-live="polite"></p>
+    </section>
+  </div>
+
+  <div class="modal-backdrop hidden settings-dialog-backdrop" id="settingsFeedbackModal" role="dialog" aria-modal="true" aria-labelledby="settingsFeedbackTitle">
+    <section class="settings-dialog-window settings-feedback-window">
+      <button class="modal-close" data-close="settingsFeedbackModal" type="button" aria-label="Cerrar">×</button>
+      <span class="settings-dialog-kicker">MAKII / USER FEEDBACK</span>
+      <h2 id="settingsFeedbackTitle">Enviar comentarios</h2>
+      <p>Cuéntame qué te gustaría mejorar o si encontraste algún problema.</p>
+      <form id="settingsFeedbackForm" class="settings-feedback-form">
+        <label for="settingsFeedbackCategory">Tipo de comentario</label>
+        <select id="settingsFeedbackCategory" required>
+          <option value="Sugerencia">Sugerencia</option><option value="Problema">Reportar un problema</option><option value="Experiencia">Experiencia de uso</option><option value="Otro">Otro</option>
+        </select>
+        <label for="settingsFeedbackMessage">Tu comentario</label>
+        <textarea id="settingsFeedbackMessage" rows="5" maxlength="1500" placeholder="Escribe aquí tu comentario..." required></textarea>
+        <small>Se abrirá tu aplicación de correo con el mensaje preparado para que lo revises y lo envíes.</small>
+        <button class="settings-dialog-primary" type="submit">Continuar al correo <svg class="icon"><use href="#i-arrow"/></svg></button>
+      </form>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://js.stripe.com/v3/"></script>
+  <script src="script.js"></script>
+  <script type="module" src="src/firebase/customer-account.js"></script>
+  <script type="module" src="src/UI3D/world3d.js"></script>
+</body>
+</html>

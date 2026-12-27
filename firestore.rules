@@ -1,0 +1,47 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() { return signedIn() && request.auth.token.admin == true; }
+
+    match /userProfiles/{uid} {
+      allow get: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow list: if isAdmin();
+      // XP, level and discount flags are server-owned; clients cannot write profile balances.
+      allow create, update, delete: if false;
+    }
+
+    match /workSubmissions/{submissionId} {
+      allow create: if signedIn()
+        && request.auth.token.email_verified == true
+        && request.resource.data.keys().hasOnly([
+          'uid', 'title', 'description', 'fileName', 'storageFileName',
+          'storagePath', 'contentType', 'fileSize', 'status', 'createdAt'
+        ])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.title is string
+        && request.resource.data.title.size() >= 2
+        && request.resource.data.title.size() <= 80
+        && request.resource.data.description is string
+        && request.resource.data.description.size() <= 500
+        && request.resource.data.fileName is string
+        && request.resource.data.storageFileName is string
+        && request.resource.data.storagePath == 'work-submissions/' + request.auth.uid + '/' + submissionId + '/' + request.resource.data.storageFileName
+        && request.resource.data.fileSize is int
+        && request.resource.data.fileSize > 0
+        && request.resource.data.fileSize <= 26214400
+        && request.resource.data.status == 'pending_review'
+        && request.resource.data.createdAt == request.time;
+      allow get, list: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+      // Review state and XP are changed only by privileged Cloud Functions.
+      allow update, delete: if false;
+    }
+
+    match /rewardLedger/{entryId} {
+      allow get, list: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow create, update, delete: if false;
+    }
+
+    match /{document=**} { allow read, write: if false; }
+  }
+}

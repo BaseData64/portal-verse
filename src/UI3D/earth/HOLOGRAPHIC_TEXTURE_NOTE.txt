@@ -1,0 +1,6 @@
+Custom holographic treatment for the existing project Earth map.
+- Reuses the existing 2048x1024 equirectangular source map.
+- Keeps the original geographic pixel layout and coastline positions.
+- Adds cyan/teal emissive treatment, coastline glow, subtle latitude/longitude grid, and scanline accents.
+- The Earth.glb material now also has a live holographic shader: Fresnel rim emission, subtle cyan projection tint, UV-locked geographic guides, fine scanlines and a slow moving scan band.
+- No Earth geometry, navigation, camera, marker, or interaction code was changed.
