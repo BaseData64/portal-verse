@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="620" viewBox="0 0 300 620" fill="none">
+  <defs>
+    <filter id="wideGlow" x="-70%" y="-35%" width="240%" height="170%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="softGlow" x="-60%" y="-30%" width="220%" height="160%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <linearGradient id="channel" x1="150" y1="5" x2="72" y2="610" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EAFDFF"/>
+      <stop offset=".42" stop-color="#83E8FF"/>
+      <stop offset="1" stop-color="#45AFFF"/>
+    </linearGradient>
+    <linearGradient id="branch" x1="160" y1="60" x2="35" y2="520" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#DDFBFF"/>
+      <stop offset="1" stop-color="#48B9FF"/>
+    </linearGradient>
+    <path id="trunk" d="M203 4L191 28L198 40L174 67L185 79L158 111L169 122L143 154L154 166L126 199L138 211L111 245L122 257L95 291L106 302L82 334L92 347L69 378L78 390L57 422L65 434L44 464L51 475L31 506L36 516L20 544"/>
+    <path id="limbs" d="M191 28L222 52L216 71L242 88L233 105L253 119M174 67L145 79L132 102L111 111M158 111L184 132L205 136L216 156M143 154L111 165L95 187L74 193M126 199L151 220L171 226L184 246M111 245L82 254L61 275L42 281M95 291L119 311L136 316L149 335M82 334L55 345L38 365L22 371M69 378L91 393L105 411L118 417M57 422L36 435L23 455L8 464M44 464L62 481L69 501M31 506L15 523L9 544"/>
+    <path id="fineBranches" d="M216 71L232 64L247 65M233 105L252 99L266 104M145 79L136 61L139 46M111 111L92 118L82 135M205 136L224 131L238 140M95 187L77 178L63 185M171 226L190 219L207 229M82 254L63 243L48 250M136 316L155 310L170 318M55 345L39 334L24 339M105 411L125 400L141 407M36 435L18 426L5 432M69 501L85 511L97 507M15 523L1 516"/>
+  </defs>
+  <!-- Diffuse ionized air around the discharge. -->
+  <g stroke="#43BFFF" stroke-linecap="round" stroke-linejoin="miter" opacity=".68" filter="url(#wideGlow)">
+    <use href="#trunk" stroke-width="17"/>
+    <use href="#limbs" stroke-width="9"/>
+    <use href="#fineBranches" stroke-width="5" opacity=".75"/>
+  </g>
+  <!-- Secondary blue corona. -->
+  <g stroke="#73DFFF" stroke-linecap="round" stroke-linejoin="miter" opacity=".88" filter="url(#softGlow)">
+    <use href="#trunk" stroke-width="8"/>
+    <use href="#limbs" stroke-width="4.2"/>
+    <use href="#fineBranches" stroke-width="2.6"/>
+  </g>
+  <!-- Narrow luminous channel with a white-hot core. -->
+  <g stroke="url(#channel)" stroke-linecap="square" stroke-linejoin="miter">
+    <use href="#trunk" stroke-width="3.3"/>
+    <use href="#limbs" stroke-width="1.85"/>
+    <use href="#fineBranches" stroke="url(#branch)" stroke-width="1.2"/>
+  </g>
+  <g stroke="#F2FEFF" stroke-linecap="square" stroke-linejoin="miter" opacity=".94">
+    <use href="#trunk" stroke-width="1.15"/>
+    <use href="#limbs" stroke-width=".65"/>
+  </g>
+</svg>
