@@ -11,6 +11,27 @@ service cloud.firestore {
       allow create, update, delete: if false;
     }
 
+    // Profile photos are small WebP data URLs stored separately from XP/reward data.
+    // A user can read/write/delete only their own avatar document.
+    match /userAvatars/{uid} {
+      allow get: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow list: if isAdmin();
+      allow create, update: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['uid', 'imageDataUrl', 'contentType', 'size', 'updatedAt'])
+        && request.resource.data.keys().hasAll(['uid', 'imageDataUrl', 'contentType', 'size', 'updatedAt'])
+        && request.resource.data.uid == uid
+        && request.resource.data.imageDataUrl is string
+        && request.resource.data.imageDataUrl.size() <= 170000
+        && request.resource.data.imageDataUrl.matches('^data:image/webp;base64,[A-Za-z0-9+/]+={0,2}$')
+        && request.resource.data.contentType == 'image/webp'
+        && request.resource.data.size is int
+        && request.resource.data.size > 0
+        && request.resource.data.size <= 122880
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if signedIn() && request.auth.uid == uid;
+    }
+
     match /workSubmissions/{submissionId} {
       allow create: if signedIn()
         && request.auth.token.email_verified == true

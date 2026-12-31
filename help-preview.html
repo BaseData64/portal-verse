@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0078D7">
+  <title>Makii — Web Design Portal</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles-lumia.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <svg class="svg-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/><path d="M8 6.2V3.8h4"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.7-4 3.3-6 8-6s7.3 2 8 6"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><path d="M2.9 12h18.2M12 2.7c2.8 2.8 4 5.9 4 9.3s-1.2 6.5-4 9.3c-2.8-2.8-4-5.9-4-9.3s1.2-6.5 4-9.3Z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M12 6.5v5.7l4 2.4"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="M3 9h18M6 15h4"/></symbol>
+    <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M8 14.2c1.1 1.5 2.4 2.2 4 2.2s2.9-.7 4-2.2M8.2 9.3h.1M15.7 9.3h.1"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 9 5 5 5-5"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.5 2.9 6 6.6 1-4.8 4.7 1.1 6.6-5.8-3.1-5.8 3.1 1.1-6.6-4.8-4.7 6.6-1z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 4.5h16a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5h-8l-5.5 3v-3H4A1.5 1.5 0 0 1 2.5 16V6A1.5 1.5 0 0 1 4 4.5Z"/><path d="M7 9h10M7 13h7"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10.2c0 5.2-8 11.3-8 11.3S4 15.4 4 10.2a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M9.4 9a2.7 2.7 0 1 1 4.5 2c-1.2 1-1.9 1.5-1.9 3M12 17.5h.01"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z"/><path d="m19.4 13.5 1.1.9-1.6 2.8-1.4-.5a7.8 7.8 0 0 1-1.7 1l-.2 1.5h-3.2l-.3-1.5a7.8 7.8 0 0 1-1.7-1l-1.4.5-1.6-2.8 1.1-.9a7.3 7.3 0 0 1 0-2l-1.1-.9 1.6-2.8 1.4.5a7.8 7.8 0 0 1 1.7-1l.3-1.5h3.2l.2 1.5a7.8 7.8 0 0 1 1.7 1l1.4-.5 1.6 2.8-1.1.9a7.3 7.3 0 0 1 0 2Z"/></symbol>
+    <symbol id="tech-html" viewBox="0 0 48 48"><path fill="#E34F26" d="M5 3h38l-3.5 35L24 45 8.5 38z"/><path fill="#fff" d="M13 10h23l-.6 4.7H18.2l.5 4.7h15.9l-1.5 12.2L24 35.5l-9-3-.6-6h4.8l.3 2.5 4.5 1.5 4.7-1.5.6-5.1H14.8z"/></symbol>
+    <symbol id="tech-css" viewBox="0 0 48 48"><path fill="#1572B6" d="M5 3h38l-3.5 35L24 45 8.5 38z"/><path fill="#fff" d="M13 10h23l-.5 4.7H18.1l.4 4.4h15.9l-1.8 12.7L24 35.5l-9-3-.6-6h4.8l.3 2.5 4.5 1.5 4.7-1.5.5-3.7H14.6z"/></symbol>
+    <symbol id="tech-js" viewBox="0 0 48 48"><rect x="3" y="3" width="42" height="42" rx="2" fill="#F7DF1E"/><text x="8" y="34" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="900" fill="#252525">JS</text></symbol>
+    <symbol id="tech-json" viewBox="0 0 48 48"><path fill="none" stroke="#626B78" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M18 8h-3c-3 0-4 2-4 5v5c0 3-1 5-4 6 3 1 4 3 4 6v5c0 3 1 5 4 5h3M30 8h3c3 0 4 2 4 5v5c0 3 1 5 4 6-3 1-4 3-4 6v5c0 3-1 5-4 5h-3"/><circle cx="24" cy="24" r="2.5" fill="#E3A33D"/></symbol>
+    <symbol id="tech-firebase" viewBox="0 0 48 48"><path fill="#FFA000" d="M8 36 15 5c.3-1.5 2.2-1.7 2.9-.3l6 11.4z"/><path fill="#F57C00" d="m8 36 23-28c1-1.2 2.9-.7 3.1.9L38 35 23.6 44z"/><path fill="#FFCA28" d="m8 36 7-10 9 18z"/><path fill="#F57C00" d="m8 36 16-20 10 19-10 9z"/></symbol>
+    <symbol id="tech-ts" viewBox="0 0 48 48"><rect x="3" y="3" width="42" height="42" rx="1" fill="#3178C6"/><path fill="#fff" d="M8 15h17v5h-6v17h-5V20H8zm18 18 4-2c.6 1.5 1.8 2.2 3.5 2.2 1.4 0 2.2-.6 2.2-1.6 0-1.1-.9-1.5-3.3-2.5-3.3-1.3-5.2-2.8-5.2-6 0-3.4 2.5-5.6 6.5-5.6 3.2 0 5.5 1.3 6.7 3.9l-3.8 2.2c-.7-1.3-1.5-1.8-2.8-1.8-1.2 0-1.9.5-1.9 1.4 0 1 .8 1.4 2.9 2.3 3.7 1.5 5.7 2.9 5.7 6.2 0 3.7-2.8 5.9-7 5.9-3.8 0-6.4-1.7-7.5-4.6z"/></symbol>
+    <symbol id="tech-python" viewBox="0 0 48 48"><path fill="#3776AB" d="M23.8 4C13.5 4 14 8.5 14 8.5v5.1h10v1.7H9.8S4 14.6 4 25.1s5.1 10.1 5.1 10.1h3v-5.4s-.2-6 5.8-6h10s5.6.1 5.6-5.4V9.1S34.4 4 23.8 4Zm-5.5 5.2a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8Z"/><path fill="#FFD343" d="M24.2 44c10.3 0 9.8-4.5 9.8-4.5v-5.1H24v-1.7h14.2s5.8.7 5.8-9.8-5.1-10.1-5.1-10.1h-3v5.4s.2 6-5.8 6h-10s-5.6-.1-5.6 5.4v9.3S13.6 44 24.2 44Zm5.5-5.2a1.9 1.9 0 1 1 0-3.8 1.9 1.9 0 0 1 0 3.8Z"/></symbol>
+  </svg>
+
+  <div class="site-wrap">
+
+
+
+    <main id="inicio">
+
+
+      <section class="lumia-hub" aria-labelledby="lumiaHubTitle">
+        <div class="lumia-hub-heading">
+          <div><span class="section-eyebrow">START / MAKII PORTAL</span><h2 id="lumiaHubTitle">Explora mi espacio.</h2></div>
+          <span class="lumia-hub-note">INTERFAZ PERSONAL · 2026</span>
+        </div>
+        <div class="lumia-live-grid">
+          <button class="lumia-tile lumia-tile-globe" id="openGlobeTile" type="button" aria-label="Abrir Globe Mode y explorar el mundo de proyectos">
+            <img src="src/img/globe.png" alt="" class="lumia-tile-image">
+            <span class="lumia-tile-shade" aria-hidden="true"></span>
+            <span class="lumia-tile-copy"><small>EXPERIENCIA 3D / 01</small><strong>Globe Mode</strong><span>Explora el mundo de proyectos <svg class="icon"><use href="#i-arrow"/></svg></span></span>
+            <span class="lumia-tile-corner" aria-hidden="true">↗</span>
+          </button>
+          <div class="lumia-tool-grid" aria-label="Accesos del portal personal">
+            <a class="lumia-tile lumia-tool-tile tile-profile" id="perfil" href="#perfil"><span class="lumia-tile-symbol"><img class="portal-sprite" src="assets/sprites/profile-smile.png" alt="" aria-hidden="true"></span><span class="lumia-tile-copy"><small>MI ESPACIO</small><strong>Perfil de usuario</strong><span>Conoce a Makii <svg class="icon"><use href="#i-arrow"/></svg></span></span></a>
+            <a class="lumia-tile lumia-tool-tile tile-payments" href="#pagos"><span class="lumia-tile-symbol"><img class="portal-sprite" src="assets/sprites/payment-card.png" alt="" aria-hidden="true"></span><span class="lumia-tile-copy"><small>INFORMACIÓN</small><strong>Métodos de pago</strong><span>Opciones disponibles <svg class="icon"><use href="#i-arrow"/></svg></span></span></a>
+            <a class="lumia-tile lumia-tool-tile tile-contacts" href="#contacto"><span class="lumia-tile-symbol"><img class="portal-sprite" src="assets/sprites/contact-envelope.png" alt="" aria-hidden="true"></span><span class="lumia-tile-copy"><small>CONTACTO</small><strong>Contactos</strong><span>Hablemos de tu idea <svg class="icon"><use href="#i-arrow"/></svg></span></span></a>
+            <button class="lumia-tile lumia-tool-tile tile-settings" id="openSettingsTile" type="button" aria-haspopup="dialog" aria-controls="settingsModal"><span class="lumia-tile-symbol"><img class="portal-sprite" src="assets/sprites/settings-return.png" alt="" aria-hidden="true"></span><span class="lumia-tile-copy"><small>PREFERENCIAS</small><strong>Configuración</strong><span>Ajustes de interfaz <svg class="icon"><use href="#i-arrow"/></svg></span></span></button>
+            <a class="lumia-tile lumia-tool-tile tile-reviews" href="#experiencias"><span class="lumia-tile-symbol"><img class="portal-sprite" src="assets/sprites/reviews-message.png" alt="" aria-hidden="true"></span><span class="lumia-tile-copy"><small>FEEDBACK</small><strong>Reseñas</strong><span>Opiniones y experiencias <svg class="icon"><use href="#i-arrow"/></svg></span></span></a>
+            <a class="lumia-tile lumia-tool-tile tile-programmer" href="#perfil"><span class="lumia-tile-symbol"><img class="portal-sprite" src="assets/sprites/profile-crown.png" alt="" aria-hidden="true"></span><span class="lumia-tile-copy"><small>MAKII / DEVELOPER</small><strong>Conoce a tu programador</strong><span>La persona detrás del código <svg class="icon"><use href="#i-arrow"/></svg></span></span></a>
+            <a class="lumia-tile lumia-tool-tile tile-design-change" href="#contacto" aria-label="Solicitar un cambio de diseño"><span class="lumia-tile-symbol"><img class="portal-sprite" src="assets/sprites/help-scribble.png" alt="" aria-hidden="true"></span><span class="lumia-tile-copy"><small>AJUSTES / DISEÑO</small><strong>¿Cambio de diseño?</strong><span>¿Quieres modificar algo? <svg class="icon"><use href="#i-arrow"/></svg></span></span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="portal-shortcuts technology-menu" aria-labelledby="shortcutTitle">
+        <div class="technology-divider">
+          <svg class="technology-divider-art" viewBox="0 0 1480 82" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true">
+            <defs>
+              <linearGradient id="makiiTechBase" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#b9edff"/>
+                <stop offset="24%" stop-color="#69caff"/>
+                <stop offset="52%" stop-color="#329dff"/>
+                <stop offset="76%" stop-color="#1472f1"/>
+                <stop offset="100%" stop-color="#063dbd"/>
+              </linearGradient>
+              <radialGradient id="makiiTechBlueGlow">
+                <stop offset="0%" stop-color="#effcff" stop-opacity=".98"/>
+                <stop offset="38%" stop-color="#82dcff" stop-opacity=".82"/>
+                <stop offset="100%" stop-color="#268bff" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="makiiTechWhiteGlow">
+                <stop offset="0%" stop-color="#f5fdff" stop-opacity=".98"/>
+                <stop offset="52%" stop-color="#a9e6ff" stop-opacity=".72"/>
+                <stop offset="100%" stop-color="#5aaeff" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="makiiTechDarkGlow">
+                <stop offset="0%" stop-color="#073aab" stop-opacity=".78"/>
+                <stop offset="55%" stop-color="#1769d8" stop-opacity=".52"/>
+                <stop offset="100%" stop-color="#348fff" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="makiiTechFlow" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#1266ff" stop-opacity="0"/>
+                <stop offset="23%" stop-color="#7bd8ff" stop-opacity=".78"/>
+                <stop offset="48%" stop-color="#effcff" stop-opacity=".94"/>
+                <stop offset="72%" stop-color="#62baff" stop-opacity=".72"/>
+                <stop offset="100%" stop-color="#0647d6" stop-opacity="0"/>
+              </linearGradient>
+              <filter id="makiiTechSoftBlur" x="-30%" y="-100%" width="160%" height="300%">
+                <feGaussianBlur stdDeviation="13"/>
+              </filter>
+              <filter id="makiiTechOuterGlow" x="-10%" y="-90%" width="120%" height="280%">
+                <feGaussianBlur stdDeviation="7"/>
+              </filter>
+              <clipPath id="makiiTechBarClip">
+                <rect x="5" y="7" width="1470" height="68" rx="34"/>
+              </clipPath>
+            </defs>
+
+            <!-- Abstract blue-to-white-to-black energy flow. -->
+            <rect x="8" y="10" width="1464" height="64" rx="32"
+                  fill="#0750ff" opacity=".34" filter="url(#makiiTechOuterGlow)"/>
+            <g clip-path="url(#makiiTechBarClip)">
+              <rect class="tech-divider-base" x="5" y="7" width="1470" height="68" fill="url(#makiiTechBase)"/>
+              <ellipse class="tech-flow-blue" cx="310" cy="39" rx="385" ry="88"
+                       fill="url(#makiiTechBlueGlow)" filter="url(#makiiTechSoftBlur)"/>
+              <ellipse class="tech-flow-white" cx="790" cy="39" rx="390" ry="82"
+                       fill="url(#makiiTechWhiteGlow)" filter="url(#makiiTechSoftBlur)"/>
+              <ellipse class="tech-flow-dark" cx="1260" cy="42" rx="340" ry="86"
+                       fill="url(#makiiTechDarkGlow)" filter="url(#makiiTechSoftBlur)"/>
+              <path class="tech-flow-ribbon" d="M-35 65 C180 -2 345 2 520 43 S830 91 1010 36 S1305 -1 1515 52"
+                    fill="none" stroke="url(#makiiTechFlow)" stroke-width="34" stroke-linecap="round"
+                    opacity=".58" filter="url(#makiiTechSoftBlur)"/>
+              <path class="tech-flow-thread" d="M-20 58 C190 8 365 13 540 43 S850 78 1035 37 S1320 12 1500 48"
+                    fill="none" stroke="url(#makiiTechFlow)" stroke-width="3.2" stroke-linecap="round"
+                    opacity=".72" stroke-dasharray="150 95"/>
+            </g>
+            <!-- Strong blue outline, replacing the former violet accent. -->
+            <rect x="5" y="7" width="1470" height="68" rx="34"
+                  fill="none" stroke="#063bff" stroke-width="7"/>
+          </svg>
+          <h2 id="shortcutTitle" class="technology-section-title">Lenguajes que puedo trabajar</h2>
+        </div>
+        <div class="quick-tech-area">
+          <div class="quick-tech-row" aria-label="Ocho tecnologías: HTML, CSS, JavaScript, JSON, PHP, TypeScript, Python y C">
+            <div class="quick-tech-item" role="img" aria-label="HTML"><span class="quick-tech-icon-frame"><svg class="quick-tech-logo" aria-hidden="true"><use href="#tech-html"/></svg></span></div>
+            <div class="quick-tech-item" role="img" aria-label="CSS"><span class="quick-tech-icon-frame"><svg class="quick-tech-logo" aria-hidden="true"><use href="#tech-css"/></svg></span></div>
+            <div class="quick-tech-item" role="img" aria-label="JavaScript"><span class="quick-tech-icon-frame"><svg class="quick-tech-logo" aria-hidden="true"><use href="#tech-js"/></svg></span></div>
+            <div class="quick-tech-item" role="img" aria-label="JSON"><span class="quick-tech-icon-frame"><svg class="quick-tech-logo" aria-hidden="true"><use href="#tech-json"/></svg></span></div>
+            <div class="quick-tech-item" role="img" aria-label="PHP"><span class="quick-tech-icon-frame"><img class="quick-tech-logo quick-tech-image" src="src/img/PHP.png" alt="" aria-hidden="true"></span></div>
+            <div class="quick-tech-item" role="img" aria-label="TypeScript"><span class="quick-tech-icon-frame"><svg class="quick-tech-logo" aria-hidden="true"><use href="#tech-ts"/></svg></span></div>
+            <div class="quick-tech-item" role="img" aria-label="Python"><span class="quick-tech-icon-frame"><svg class="quick-tech-logo" aria-hidden="true"><use href="#tech-python"/></svg></span></div>
+            <div class="quick-tech-item" role="img" aria-label="C"><span class="quick-tech-icon-frame"><img class="quick-tech-logo quick-tech-image" src="src/img/C.png" alt="" aria-hidden="true"></span></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="content-columns">
+        <div class="content-main">
+
+          <section class="content-panel experience-panel" id="experiencias">
+            <div class="panel-heading"><div><span class="section-eyebrow">FEEDBACK / お客様の声</span><h2>Experiencias de clientes</h2><p>Comentarios de trabajos reales, publicados con autorización.</p></div><span class="count-chip"><svg class="icon"><use href="#i-chat"/></svg> <span id="reviewCount">00</span></span></div>
+            <div class="review-empty" id="reviewEmpty"><span class="review-empty-icon"><svg class="icon"><use href="#i-chat"/></svg></span><div><b>Este espacio está listo para tus futuras reseñas.</b><p>Los testimonios aparecerán cuando un cliente autorice su publicación.</p></div><span class="empty-stamp">お客様の声</span></div>
+            <div class="review-list" id="reviewList" aria-live="polite"></div>
+            <button class="button-outline review-button" id="showReviewForm" type="button">Vista de formulario de opinión <svg class="icon"><use href="#i-arrow"/></svg></button>
+            <form class="review-form hidden" id="reviewForm">
+              <div class="form-title"><b>Formulario de ejemplo</b><button class="close-form" id="closeReviewForm" type="button" aria-label="Cerrar formulario">×</button></div>
+              <label>Nombre o alias autorizado<input id="reviewName" maxlength="50" placeholder="Ej. Cliente de proyecto" required></label>
+              <label>Tu experiencia<textarea id="reviewText" rows="3" maxlength="400" placeholder="¿Cómo fue trabajar con Makii?" required></textarea></label>
+              <p class="form-note">Demostración visual: el envío solo agrega la opinión a esta vista del navegador. No se publica en internet ni aumenta niveles reales.</p>
+              <button class="button-red" type="submit">Añadir vista previa <svg class="icon"><use href="#i-arrow"/></svg></button>
+            </form>
+          </section>
+        </div>
+
+
+      </div>
+
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="globeModal" role="dialog" aria-modal="true" aria-labelledby="globeTitle">
+    <!-- Full-viewport loading layer: covers the complete Project World interface. -->
+    <div class="maki-loader" id="makiLoader" aria-live="polite" aria-label="Cargando Globe Mode">
+      <div class="maki-loader-daylight" aria-hidden="true">
+        <span class="maki-loader-sun"></span>
+        <span class="maki-loader-cloud maki-loader-cloud-a"></span>
+        <span class="maki-loader-cloud maki-loader-cloud-b"></span>
+      </div>
+      <div class="maki-loader-stars" aria-hidden="true"></div>
+      <div class="maki-loader-nebula" aria-hidden="true"></div>
+      <div class="maki-loader-grid"></div>
+      <div class="maki-loader-orbit maki-loader-orbit-a"></div>
+      <div class="maki-loader-orbit maki-loader-orbit-b"></div>
+      <div class="maki-loader-figure" aria-hidden="true">
+        <span class="maki-loader-beam" aria-hidden="true"></span>
+        <span class="maki-loader-emitter" aria-hidden="true"></span>
+        <img class="maki-loader-mascot" src="assets/sprites/maki-loader-mascot.png" alt="">
+        <span class="maki-loader-hologram" aria-hidden="true"></span>
+        <span class="maki-loader-scanline" aria-hidden="true"></span>
+        <span class="maki-loader-electric maki-loader-electric-a" aria-hidden="true"></span>
+        <span class="maki-loader-electric maki-loader-electric-b" aria-hidden="true"></span>
+      </div>
+      <div class="maki-loader-copy"><span class="maki-loader-kicker">MAKII / PROJECT WORLD</span><strong id="makiLoaderTitle">INICIALIZANDO GLOBE MODE</strong><span id="makiLoaderStatus">Preparando entorno 3D…</span></div>
+      <div class="maki-loader-progress"><span></span></div>
+      <div class="maki-loader-foot"><span>THREE.JS SYSTEM</span><span id="makiLoaderPercent">PLEASE WAIT</span></div>
+      <button class="maki-loader-continue" id="makiLoaderContinue" type="button" hidden>Continuar con vista de respaldo</button>
+    </div>
+    <div class="globe-window">
+      <div class="modal-topbar globe-topbar">
+        <div class="globe-title-block"><span class="section-eyebrow">PROJECT WORLD / プロジェクトマップ</span><h2 id="globeTitle">Un mundo de proyectos</h2></div>
+        <nav class="globe-nav-feed" aria-label="Navegación de Globe Mode">
+          <button class="globe-nav-button" type="button" data-globe-action="profile" aria-label="Abrir el perfil de Makii">
+            <span class="globe-nav-icon-frame"><img src="assets/sprites/profile-smile.png" alt=""><i class="globe-nav-scan" aria-hidden="true"></i></span><span class="globe-nav-label">Perfil</span><span class="globe-nav-emitter" aria-hidden="true"></span>
+          </button>
+          <button class="globe-nav-button" type="button" data-globe-action="home" aria-label="Volver al inicio del portal">
+            <span class="globe-nav-icon-frame"><img src="assets/sprites/globe-nav-home.png" alt=""><i class="globe-nav-scan" aria-hidden="true"></i></span><span class="globe-nav-label">Inicio</span><span class="globe-nav-emitter" aria-hidden="true"></span>
+          </button>
+          <button class="globe-nav-button" type="button" data-globe-action="help" aria-label="Abrir el centro de ayuda de Globe Mode">
+            <span class="globe-nav-icon-frame"><img src="assets/sprites/globe-nav-help.png" alt=""><i class="globe-nav-scan" aria-hidden="true"></i></span><span class="globe-nav-label">¿Ayuda?</span><span class="globe-nav-emitter" aria-hidden="true"></span>
+          </button>
+          <button class="globe-nav-button is-active" type="button" data-globe-action="world" aria-label="Mostrar vista general del globo" aria-pressed="true">
+            <span class="globe-nav-icon-frame"><img src="assets/sprites/globe-nav-world.png" alt=""><i class="globe-nav-scan" aria-hidden="true"></i></span><span class="globe-nav-label">Vista general</span><span class="globe-nav-emitter" aria-hidden="true"></span>
+          </button>
+          <button class="globe-nav-button" type="button" data-globe-action="zoom-in" aria-label="Acercar la vista del globo">
+            <span class="globe-nav-icon-frame"><img src="assets/sprites/globe-nav-zoom-in.png" alt=""><i class="globe-nav-scan" aria-hidden="true"></i></span><span class="globe-nav-label">Acercar</span><span class="globe-nav-emitter" aria-hidden="true"></span>
+          </button>
+          <button class="globe-nav-button" type="button" data-globe-action="zoom-out" aria-label="Alejar la vista del globo">
+            <span class="globe-nav-icon-frame"><img src="assets/sprites/globe-nav-zoom-out.png" alt=""><i class="globe-nav-scan" aria-hidden="true"></i></span><span class="globe-nav-label">Alejar</span><span class="globe-nav-emitter" aria-hidden="true"></span>
+          </button>
+          <button class="globe-nav-button" type="button" data-globe-action="projects" aria-label="Abrir o cerrar la presentación de proyectos" aria-pressed="false">
+            <span class="globe-nav-icon-frame"><img src="assets/sprites/globe-nav-media.png" alt=""><i class="globe-nav-scan" aria-hidden="true"></i></span><span class="globe-nav-label">Slide show</span><span class="globe-nav-emitter" aria-hidden="true"></span>
+          </button>
+        </nav>
+        <button class="modal-close" data-close="globeModal" type="button" aria-label="Cerrar Globe Mode" title="Cerrar Globe Mode">×</button>
+      </div>
+      <p class="modal-intro">Project World identifica el país a partir de las coordenadas registradas para cada trabajo y resalta ese territorio en la textura de la Tierra. No utiliza la ubicación del visitante.</p>
+      <div class="globe-modal-grid">
+        <div class="globe-scene">
+          <div class="scene-stars"></div>
+          <!-- The WebGL canvas now spans the entire scene, not only the lower Earth horizon. -->
+          <div class="earth-three-host" id="earthThreeHost" aria-label="Tierra 3D interactiva">
+            <div class="earth-three-label" id="earth3DLabel" aria-hidden="true"></div>
+          </div>
+          <div class="globe-live-reaction" id="globeLiveReaction" data-mood="happy" role="img" aria-label="Mascota holográfica de Makii, reacciona a la actividad del visitante">
+            <div class="globe-live-figure" aria-hidden="true">
+              <span class="globe-live-frame" aria-hidden="true"></span>
+              <div class="globe-live-motion">
+                <span class="globe-live-aura"></span>
+                <span class="globe-live-beam"></span>
+                <img class="globe-live-mascot globe-live-mascot-static" src="assets/sprites/live-reaction/happy-rest.png" alt="">
+                <img class="globe-live-mascot globe-live-mascot-animated" alt="" aria-hidden="true">
+                <span class="globe-live-hologram"></span>
+                <span class="globe-live-scanline"></span>
+                <span class="globe-live-electric globe-live-electric-a"></span>
+                <span class="globe-live-electric globe-live-electric-b"></span>
+              </div>
+              <span class="globe-live-emitter"></span>
+            </div>
+            <span class="globe-live-status"><i aria-hidden="true"></i>LIVE REACTION</span>
+          </div>
+          <div class="scene-label scene-label-top">PROJECT LOCATION SYSTEM <span id="globe3DStatus">● ESPERANDO</span></div>
+          <div class="earth-horizon" id="earthHorizon">
+            <div class="earth-globe earth-globe-fallback" id="earthGlobe" aria-hidden="true"><div class="earth-graticule"></div><div class="earth-land land-one"></div><div class="earth-land land-two"></div><div class="earth-land land-three"></div><div class="earth-shine"></div><div class="earth-marker" id="earthMarker"><i></i><span id="earthMarkerLabel">PROJECT LOCATION</span></div></div>
+          </div>
+          <div class="scene-coordinates"><span id="sceneCountry">SIN PAÍS SELECCIONADO</span><span id="sceneCoordinates">—</span></div>
+          <div class="scene-bottom-line"><span></span> DRAG TO ROTATE · SELECT PROJECT TO LOCATE <span></span></div>
+        </div>
+        <div class="world-project-list is-collapsed"><div class="world-list-heading">TRABAJOS REGISTRADOS <span>02 PROYECTOS</span></div>
+          <button class="world-project" data-world-project="world-noguera" type="button"><span class="world-project-index">01</span><span class="world-project-main"><b>Noguera_Cosmetology</b><small>Aplicación web · coordenadas de prueba</small></span><span class="world-project-country"><b data-country-code>··</b> <svg class="icon"><use href="#i-pin"/></svg></span></button>
+          <button class="world-project" data-world-project="world-coffee" type="button"><span class="world-project-index">02</span><span class="world-project-main"><b>Coffeeverse UI</b><small>Proyecto independiente · coordenadas de prueba</small></span><span class="world-project-country"><b data-country-code>··</b> <svg class="icon"><use href="#i-pin"/></svg></span></button>
+          <div class="world-detail" id="worldDetail"><span class="detail-label">PROJECT FILE / READY</span><h3>Selecciona un trabajo</h3><p>Al elegir un trabajo, el sistema consulta sus coordenadas, identifica el país y lo resalta sobre la textura terrestre.</p><div class="world-detail-data"><span>ESTADO <b>ESPERANDO</b></span><span>PAÍS <b id="worldCountryValue">Sin seleccionar</b></span></div><button class="button-outline world-open-project" id="worldOpenProject" type="button" disabled>Ver ficha <svg class="icon"><use href="#i-arrow"/></svg></button></div>
+        </div>
+      </div>
+      <div class="modal-footnote"><span>ⓘ Coordenadas de prueba. Reemplázalas por ubicaciones públicas y autorizadas.</span><span>FRONTERAS: NATURAL EARTH · MAKII / PROJECT WORLD</span></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+    <div class="project-modal-window"><div class="modal-topbar"><div><span class="section-eyebrow">PROJECT FILE / 制作詳細</span><h2 id="projectModalTitle">Ficha del proyecto</h2></div><button class="modal-close" data-close="projectModal" type="button" aria-label="Cerrar">×</button></div><div id="projectModalContent" class="project-modal-content"></div><div class="project-modal-footer"><span>Plantilla de interfaz · Contenido editable</span><button class="button-red" data-close="projectModal" type="button">Cerrar <svg class="icon"><use href="#i-arrow"/></svg></button></div></div>
+  </div>
+
+
+  <div class="modal-backdrop help-modal-backdrop" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpMenuTitle">
+    <div class="help-hologram-window">
+      <button class="modal-close help-close" data-close="helpModal" type="button" aria-label="Close help">×</button>
+
+      <section class="help-menu-screen" id="helpMenuScreen">
+        <span class="help-menu-kicker">GLOBE MODE / LIVE SUPPORT</span>
+        <h2 id="helpMenuTitle">what do you need to know?</h2>
+        <nav class="help-topic-list" aria-label="Help topics">
+          <button class="help-topic-button" type="button" data-help-topic="globe">¿Qué es el modo globo?</button>
+          <button class="help-topic-button" type="button" data-help-topic="controls">¿Cómo puedo controlar el globo?</button>
+          <button class="help-topic-button" type="button" data-help-topic="music">¿Cómo puedo cambiar de música?</button>
+          <button class="help-topic-button" type="button" data-help-topic="profile">¿Cómo puedo ver mi perfil?</button>
+          <button class="help-topic-button" type="button" data-help-topic="markers">¿Qué significan los iconos con un papel que están sobre la Tierra 3D?</button>
+          <button class="help-topic-button" type="button" data-help-topic="visibility">¿Mi trabajo es público para que todos lo vean?</button>
+          <button class="help-topic-button" type="button" data-help-topic="slideshow">¿Cómo puedo usar el “Slide show”?</button>
+          <button class="help-topic-button" type="button" data-help-topic="exp">¿Es seguro mostrar mi trabajo para ganar puntos EXP?</button>
+        </nav>
+        <span class="help-menu-footnote">SELECT A TOPIC TO CONTINUE</span>
+      </section>
+
+      <section class="help-article-screen" id="helpArticleScreen" hidden aria-live="polite">
+        <div class="help-article-controls">
+          <button class="help-back-button" id="helpBackButton" type="button">← VOLVER A LOS TEMAS</button>
+          <span class="help-article-kicker" id="helpArticleKicker">GUIDE 01</span>
+        </div>
+        <article class="help-topic-view">
+          <div class="help-article-topline"><span id="helpArticleStatus">DISPONIBLE</span></div>
+          <h3 id="helpArticleTitle">¿Qué es el modo globo?</h3>
+          <p class="help-article-intro" id="helpArticleIntro"></p>
+          <ol class="help-article-steps" id="helpArticleSteps"></ol>
+          <div class="help-article-note" id="helpArticleNote"></div>
+        </article>
+      </section>
+
+      <span class="help-hologram-corner help-corner-tl" aria-hidden="true"></span>
+      <span class="help-hologram-corner help-corner-tr" aria-hidden="true"></span>
+      <span class="help-hologram-corner help-corner-bl" aria-hidden="true"></span>
+      <span class="help-hologram-corner help-corner-br" aria-hidden="true"></span>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="project-modal-window portal-modal-window">
+      <div class="modal-topbar"><div><span class="section-eyebrow">PREFERENCES / 設定</span><h2 id="settingsModalTitle">Configuración</h2></div><button class="modal-close" data-close="settingsModal" type="button" aria-label="Cerrar">×</button></div>
+      <div class="portal-modal-content">
+        <div class="settings-option">
+          <span class="settings-option-icon"><svg class="icon"><use href="#i-settings"/></svg></span>
+          <div class="settings-option-copy"><b>Reducir animaciones</b><small>Desactiva los movimientos y transiciones decorativas de la interfaz en este navegador.</small></div>
+          <label class="switch-control" for="reduceMotionSetting"><input type="checkbox" id="reduceMotionSetting"><span class="switch-track" aria-hidden="true"></span><span class="sr-only">Reducir animaciones</span></label>
+        </div>
+        <p class="form-note settings-note">Esta preferencia se guarda únicamente en este navegador. No crea una cuenta ni modifica información en un servidor.</p>
+      </div>
+      <div class="project-modal-footer"><span>MAKII PORTAL / PREFERENCIAS LOCALES</span><button class="button-outline" data-close="settingsModal" type="button">Listo <svg class="icon"><use href="#i-arrow"/></svg></button></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+  <script type="module" src="src/UI3D/world3d.js"></script>
+</body>
+</html>

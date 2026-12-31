@@ -1,0 +1,1 @@
+Coloca aquí tu imagen con el nombre profile.png. La imagen cubrirá TODO el recuadro derecho del hero (el panel PROFILE DATA), no solo un avatar. Se aplica object-fit: cover, por lo que puede recortar un poco los bordes para llenar el panel. Recomendado: imagen apaisada de 800 x 600 px o mayor.

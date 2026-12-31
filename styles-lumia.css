@@ -628,13 +628,13 @@ body.reduce-motion-ui *::after {
 }
 @media (max-width: 1000px) {
   .lumia-live-grid { grid-template-columns: minmax(210px, .85fr) minmax(0, 1.65fr); }
-  .lumia-tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(112px, 1fr)); }
+  .lumia-tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(112px, 1fr)); }
   .lumia-tool-tile { min-height: 112px; }
 }
 @media (max-width: 700px) {
   .lumia-live-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
   .lumia-tile-globe { min-height: 190px; }
-  .lumia-tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(112px, auto)); }
+  .lumia-tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(112px, auto)); }
   .lumia-tool-tile { min-height: 112px; }
   .lumia-tool-tile .lumia-tile-copy { padding: 12px; }
   .lumia-tool-tile .lumia-tile-copy strong { font-size: 16px; }
@@ -6639,6 +6639,7 @@ body.reduce-motion-ui #globeModal .globe-live-hologram { opacity: .55; }
   transition: background .22s ease, border-color .22s ease, transform .22s ease;
 }
 #profileModal .profile-verify-notice button:hover { transform: translateY(-1px); }
+#profileModal .profile-verify-notice button:disabled { cursor: not-allowed; opacity: .58; transform: none; }
 #profileModal .profile-auth-form input:invalid:not(:placeholder-shown) {
   border-color: #dfc2b4;
 }
@@ -8474,4 +8475,1222 @@ textarea {
     min-height: 45px;
     font-size: 16px;
   }
+}
+
+
+/* Makii Rewards — standalone gift-card and discount benefit page. */
+.tile-giftcards { background: #8a7049; }
+.profile-giftcards-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  margin-top: 10px;
+  padding: 0 12px;
+  border: 1px solid #e5e5e5;
+  border-radius: 9px;
+  background: #fff;
+  color: #666;
+  font: inherit;
+  font-size: 9px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0,0,0,.045);
+}
+.profile-giftcards-link:hover { border-color: #d0d0d0; box-shadow: 0 6px 14px rgba(0,0,0,.075); }
+.profile-giftcards-link .icon { width: 13px; height: 13px; }
+#giftCardsPage {
+  position: fixed;
+  z-index: 120;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: clamp(20px, 4vw, 58px);
+  background: #fff;
+  color: #292929;
+}
+#giftCardsPage.hidden { display: none !important; }
+#giftCardsPage .gift-cards-page-inner {
+  display: flex;
+  width: min(1220px, 100%);
+  min-height: calc(100vh - clamp(40px, 8vw, 116px));
+  min-height: calc(100dvh - clamp(40px, 8vw, 116px));
+  flex-direction: column;
+  margin: 0 auto;
+  background: #fff;
+}
+#giftCardsPage .gift-cards-page-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(26px, 5vh, 54px);
+  padding: 0 0 clamp(24px, 4vh, 42px);
+  border-bottom: 1px solid #f0f0f0;
+  background: #fff;
+}
+#giftCardsPage .gift-cards-page-back {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 9px;
+  padding: 0 13px;
+  border: 1px solid #ededed;
+  border-radius: 10px;
+  background: #fff;
+  color: #626262;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 12px rgba(0,0,0,.045);
+  transition: background .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+#giftCardsPage .gift-cards-page-back:hover { transform: translateY(-1px); background: #fafafa; box-shadow: 0 6px 16px rgba(0,0,0,.07); }
+#giftCardsPage .gift-cards-page-back .icon { width: 15px; height: 15px; transform: rotate(180deg); }
+#giftCardsPage .gift-cards-page-heading > span { color: #a0a0a0; font-size: 9px; font-weight: 800; letter-spacing: .16em; }
+#giftCardsPage .gift-cards-page-heading h1 { margin: 9px 0 7px; color: #272727; font-size: clamp(28px, 4vw, 43px); font-weight: 750; letter-spacing: -.045em; }
+#giftCardsPage .gift-cards-page-heading p { margin: 0; color: #999; font-size: 12px; line-height: 1.7; }
+#giftCardsPage .gift-cards-page-main { display: flex; flex: 1 0 auto; flex-direction: column; gap: 24px; padding: clamp(26px, 4vw, 42px) 0; }
+#giftCardsPage .gift-cards-intro-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 22px;
+  border: 1px solid #ededed;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(0,0,0,.065);
+}
+#giftCardsPage .gift-cards-intro-icon { display: grid; width: 52px; height: 52px; flex: 0 0 52px; place-items: center; border: 1px solid #eaeaea; border-radius: 14px; background: #fafafa; color: #777; }
+#giftCardsPage .gift-cards-intro-icon svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+#giftCardsPage .gift-cards-intro-card b { display: block; margin-bottom: 4px; color: #333; font-size: 13px; }
+#giftCardsPage .gift-cards-intro-card p { margin: 0; color: #888; font-size: 10px; line-height: 1.65; }
+#giftCardsPage .gift-cards-content-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(320px, .92fr); align-items: stretch; gap: 18px; }
+#giftCardsPage .gift-card-visual {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 340px;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: clamp(22px, 3vw, 36px);
+  border: 1px solid #e6e6e6;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #fff 0%, #fbfbfb 58%, #f4f4f4 100%);
+  color: #343434;
+  box-shadow: 0 9px 28px rgba(0,0,0,.085);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+#giftCardsPage .gift-card-visual::before,
+#giftCardsPage .gift-card-visual::after { position: absolute; z-index: 0; width: 240px; height: 240px; border: 1px solid rgba(0,0,0,.045); border-radius: 50%; content: ""; pointer-events: none; }
+#giftCardsPage .gift-card-visual::before { top: -120px; right: -70px; box-shadow: 0 0 0 22px rgba(0,0,0,.012), 0 0 0 44px rgba(0,0,0,.009); }
+#giftCardsPage .gift-card-visual::after { bottom: -175px; left: -120px; width: 300px; height: 300px; }
+#giftCardsPage .gift-card-visual.is-unlocked { border-color: #d8d2c4; box-shadow: 0 12px 32px rgba(118,103,75,.12); }
+#giftCardsPage .gift-card-topline,
+#giftCardsPage .gift-card-bottomline { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+#giftCardsPage .gift-card-topline > span:first-child { color: #333; font-size: 14px; font-weight: 900; letter-spacing: .11em; }
+#giftCardsPage .gift-card-topline > span:first-child b { color: #a99a78; }
+#giftCardsPage .gift-card-topline > span:last-child { color: #aaa; font-size: 8px; font-weight: 800; letter-spacing: .14em; }
+#giftCardsPage .gift-card-center-art { position: relative; z-index: 1; display: grid; min-height: 108px; place-items: center; color: #8b8b8b; }
+#giftCardsPage .gift-card-center-art svg { width: 94px; height: 94px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+#giftCardsPage .gift-card-visual.is-unlocked .gift-card-center-art { color: #a38c5d; }
+#giftCardsPage .gift-card-copy { position: relative; z-index: 1; max-width: 420px; }
+#giftCardsPage .gift-card-eyebrow { color: #999; font-size: 8px; font-weight: 850; letter-spacing: .17em; }
+#giftCardsPage .gift-card-copy h2 { margin: 8px 0 7px; color: #303030; font-size: clamp(22px, 2.8vw, 31px); font-weight: 750; letter-spacing: -.045em; line-height: 1.12; }
+#giftCardsPage .gift-card-copy p { max-width: 410px; margin: 0; color: #888; font-size: 10px; line-height: 1.7; }
+#giftCardsPage .gift-card-bottomline { margin-top: 24px; padding-top: 15px; border-top: 1px solid rgba(0,0,0,.08); color: #aaa; font-size: 8px; font-weight: 800; letter-spacing: .12em; }
+#giftCardsPage .gift-card-bottomline strong { padding: 7px 10px; border: 1px solid #e6e6e6; border-radius: 999px; background: rgba(255,255,255,.78); color: #888; font-size: 8px; letter-spacing: .08em; }
+#giftCardsPage .gift-card-visual.is-unlocked .gift-card-bottomline strong { border-color: #e3d8bd; color: #8d794d; }
+#giftCardsPage .gift-cards-progress-panel,
+#giftCardsPage .gift-cards-rules-card { min-width: 0; padding: clamp(19px, 2.5vw, 28px); border: 1px solid #ededed; border-radius: 18px; background: #fff; box-shadow: 0 6px 20px rgba(0,0,0,.065); }
+#giftCardsPage .gift-cards-panel-heading > span { color: #aaa; font-size: 8px; font-weight: 850; letter-spacing: .16em; }
+#giftCardsPage .gift-cards-panel-heading h2 { margin: 8px 0 5px; color: #333; font-size: 19px; letter-spacing: -.025em; }
+#giftCardsPage .gift-cards-panel-heading p { margin: 0; color: #999; font-size: 10px; line-height: 1.6; }
+#giftCardsPage .gift-cards-auth-gate { display: flex; min-height: 220px; flex-direction: column; align-items: flex-start; justify-content: center; padding-top: 20px; }
+#giftCardsPage .gift-cards-gate-icon { display: grid; width: 42px; height: 42px; margin-bottom: 13px; place-items: center; border: 1px solid #ececec; border-radius: 12px; background: #fafafa; color: #777; }
+#giftCardsPage .gift-cards-gate-icon .icon { width: 20px; height: 20px; }
+#giftCardsPage .gift-cards-auth-gate b { color: #383838; font-size: 12px; }
+#giftCardsPage .gift-cards-auth-gate p { max-width: 360px; margin: 7px 0 15px; color: #929292; font-size: 10px; line-height: 1.7; }
+#giftCardsPage .gift-cards-auth-gate button,
+#giftCardsPage .gift-cards-account-button { display: inline-flex; min-height: 40px; align-items: center; justify-content: center; gap: 8px; padding: 0 14px; border: 1px solid #e1e1e1; border-radius: 9px; background: #fafafa; color: #555; font: inherit; font-size: 9px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,.05); transition: transform .18s ease, box-shadow .18s ease, background .18s ease; }
+#giftCardsPage .gift-cards-auth-gate button:hover,
+#giftCardsPage .gift-cards-account-button:hover { transform: translateY(-1px); background: #fff; box-shadow: 0 8px 18px rgba(0,0,0,.085); }
+#giftCardsPage .gift-cards-auth-gate button .icon,
+#giftCardsPage .gift-cards-account-button .icon { width: 14px; height: 14px; }
+#giftCardsPage .gift-cards-member-progress { padding-top: 23px; }
+#giftCardsPage .gift-cards-member-progress[hidden],
+#giftCardsPage .gift-cards-auth-gate[hidden],
+#giftCardsPage .gift-cards-status-note[hidden] { display: none !important; }
+#giftCardsPage .gift-cards-level-row,
+#giftCardsPage .gift-cards-exp-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+#giftCardsPage .gift-cards-level-row span,
+#giftCardsPage .gift-cards-exp-row span { color: #999; font-size: 8px; font-weight: 850; letter-spacing: .1em; }
+#giftCardsPage .gift-cards-level-row strong { color: #444; font-size: 11px; }
+#giftCardsPage .gift-cards-exp-row strong { color: #333; font-size: 14px; font-weight: 850; }
+#giftCardsPage .gift-cards-progress-track { height: 9px; overflow: hidden; border: 1px solid #e9e9e9; border-radius: 999px; background: #f3f3f3; }
+#giftCardsPage .gift-cards-progress-track span { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #bdbdbd, #777); transition: width .35s ease; }
+#giftCardsPage .gift-cards-progress-caption { display: flex; align-items: flex-start; justify-content: space-between; gap: 9px; margin: 9px 0 15px; color: #999; font-size: 8px; line-height: 1.5; }
+#giftCardsPage .gift-cards-progress-caption strong { color: #777; text-align: right; font-size: 8px; }
+#giftCardsPage .gift-cards-status-note { display: flex; align-items: flex-start; gap: 8px; margin: 0 0 14px; padding: 11px 12px; border: 1px solid #ededed; border-radius: 10px; background: #fafafa; color: #888; font-size: 9px; line-height: 1.6; }
+#giftCardsPage .gift-cards-status-note .icon { width: 14px; height: 14px; flex: 0 0 14px; }
+#giftCardsPage .gift-cards-status-note.is-unlocked { border-color: #e7dfce; background: #fcfaf5; color: #827454; }
+#giftCardsPage .gift-cards-rules-heading { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 18px; }
+#giftCardsPage .gift-cards-rules-heading > span { display: grid; width: 26px; height: 26px; flex: 0 0 26px; place-items: center; border: 1px solid #e9e9e9; border-radius: 50%; color: #999; font-size: 9px; font-weight: 850; }
+#giftCardsPage .gift-cards-rules-heading h2 { margin: 1px 0 4px; color: #333; font-size: 15px; }
+#giftCardsPage .gift-cards-rules-heading p { margin: 0; color: #999; font-size: 9px; line-height: 1.55; }
+#giftCardsPage .gift-cards-rules-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; }
+#giftCardsPage .gift-cards-rules-grid > div { display: flex; min-width: 0; min-height: 106px; flex-direction: column; gap: 5px; padding: 15px; border: 1px solid #ededed; border-radius: 12px; background: #fff; box-shadow: 0 4px 13px rgba(0,0,0,.04); }
+#giftCardsPage .gift-cards-rules-grid strong { color: #484848; font-size: 17px; letter-spacing: -.03em; }
+#giftCardsPage .gift-cards-rules-grid b { color: #555; font-size: 9px; }
+#giftCardsPage .gift-cards-rules-grid small { color: #999; font-size: 8px; line-height: 1.5; }
+#giftCardsPage .gift-cards-legal-note { display: flex; align-items: flex-start; gap: 8px; margin: 17px 0 0; padding: 12px 13px; border: 1px solid #ededed; border-radius: 11px; background: #fafafa; color: #888; font-size: 9px; line-height: 1.65; }
+#giftCardsPage .gift-cards-legal-note .icon { width: 15px; height: 15px; flex: 0 0 15px; }
+#giftCardsPage .gift-cards-page-footer { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 0 0; border-top: 1px solid #f0f0f0; color: #b0b0b0; font-size: 9px; letter-spacing: .08em; }
+#giftCardsPage .gift-cards-page-footer b { color: #999; }
+body.visible-borders-ui #giftCardsPage :is(.gift-cards-intro-card, .gift-card-visual, .gift-cards-progress-panel, .gift-cards-auth-gate button, .gift-cards-account-button, .gift-cards-rules-card, .gift-cards-rules-grid > div, .gift-cards-page-back) { border-color: #777 !important; box-shadow: 0 5px 18px rgba(0,0,0,.14) !important; }
+@media (max-width: 900px) {
+  #giftCardsPage .gift-cards-content-grid { grid-template-columns: 1fr; }
+  #giftCardsPage .gift-card-visual { min-height: 310px; }
+  #giftCardsPage .gift-cards-rules-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  #giftCardsPage { padding: 18px 16px 22px; }
+  #giftCardsPage .gift-cards-page-inner { min-height: calc(100dvh - 40px); }
+  #giftCardsPage .gift-cards-page-header { gap: 24px; padding-bottom: 22px; }
+  #giftCardsPage .gift-cards-page-heading p { max-width: 330px; }
+  #giftCardsPage .gift-cards-page-main { gap: 17px; padding: 23px 0; }
+  #giftCardsPage .gift-cards-intro-card { align-items: flex-start; gap: 11px; padding: 15px; border-radius: 14px; }
+  #giftCardsPage .gift-cards-intro-icon { width: 42px; height: 42px; flex-basis: 42px; border-radius: 11px; }
+  #giftCardsPage .gift-cards-intro-icon svg { width: 23px; height: 23px; }
+  #giftCardsPage .gift-cards-intro-card b { font-size: 11px; }
+  #giftCardsPage .gift-cards-intro-card p { font-size: 9px; }
+  #giftCardsPage .gift-card-visual { min-height: 300px; padding: 21px; border-radius: 18px; }
+  #giftCardsPage .gift-card-topline > span:last-child { font-size: 7px; }
+  #giftCardsPage .gift-card-center-art { min-height: 82px; }
+  #giftCardsPage .gift-card-center-art svg { width: 76px; height: 76px; }
+  #giftCardsPage .gift-card-copy h2 { font-size: 24px; }
+  #giftCardsPage .gift-cards-progress-panel, #giftCardsPage .gift-cards-rules-card { padding: 17px; border-radius: 15px; }
+  #giftCardsPage .gift-cards-rules-grid { grid-template-columns: 1fr; gap: 8px; }
+  #giftCardsPage .gift-cards-rules-grid > div { min-height: 0; padding: 12px; }
+  #giftCardsPage .gift-cards-rules-grid strong { font-size: 15px; }
+  #giftCardsPage .gift-cards-page-footer { flex-wrap: wrap; font-size: 8px; }
+}
+@media (max-width: 390px) {
+  #giftCardsPage .gift-card-topline { align-items: flex-start; flex-direction: column; gap: 7px; }
+  #giftCardsPage .gift-cards-progress-caption { flex-direction: column; }
+  #giftCardsPage .gift-cards-progress-caption strong { text-align: left; }
+}
+
+/* Makii Gift Card Store: purchasable catalogue, visually separate from loyalty rewards. */
+#giftCardsPage .gift-store-section,
+#giftCardsPage .gift-cards-loyalty-section { display: flex; min-width: 0; flex-direction: column; gap: 17px; }
+#giftCardsPage .gift-store-heading,
+#giftCardsPage .gift-cards-loyalty-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+#giftCardsPage .gift-store-heading > div > span,
+#giftCardsPage .gift-cards-loyalty-heading > span { color: #aaa; font-size: 8px; font-weight: 850; letter-spacing: .16em; }
+#giftCardsPage .gift-store-heading h2,
+#giftCardsPage .gift-cards-loyalty-heading h2 { margin: 7px 0 4px; color: #303030; font-size: clamp(20px, 2.6vw, 27px); font-weight: 800; letter-spacing: -.04em; }
+#giftCardsPage .gift-store-heading p,
+#giftCardsPage .gift-cards-loyalty-heading p { margin: 0; color: #999; font-size: 10px; line-height: 1.6; }
+#giftCardsPage .gift-store-currency { flex: 0 0 auto; padding: 7px 10px; border: 1px solid #ededed; border-radius: 999px; background: #fff; color: #999; font-size: 8px; font-weight: 850; letter-spacing: .1em; box-shadow: 0 3px 10px rgba(0,0,0,.035); }
+#giftCardsPage .gift-store-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+#giftCardsPage .gift-store-product { display: flex; min-width: 0; flex-direction: column; overflow: hidden; border: 1px solid #ededed; border-radius: 18px; background: #fff; box-shadow: 0 7px 22px rgba(0,0,0,.065); transition: transform .2s ease, box-shadow .2s ease; }
+#giftCardsPage .gift-store-product:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0,0,0,.09); }
+#giftCardsPage .gift-store-product-art { display: grid; min-width: 0; aspect-ratio: 1.4; place-items: center; overflow: hidden; padding: 11px; border-bottom: 1px solid #f0f0f0; background: #f8f8f8; }
+#giftCardsPage .gift-store-product-art img { display: block; width: 100%; height: 100%; object-fit: contain; }
+#giftCardsPage .gift-store-product-info { display: flex; flex: 1; flex-direction: column; padding: 19px 20px 18px; }
+#giftCardsPage .gift-store-product-title { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+#giftCardsPage .gift-store-product-title > div > span { color: #aaa; font-size: 7px; font-weight: 850; letter-spacing: .16em; }
+#giftCardsPage .gift-store-product-title h3 { margin: 4px 0 0; color: #383838; font-size: 22px; font-weight: 900; letter-spacing: .06em; }
+#giftCardsPage .gift-store-discount { flex: 0 0 auto; padding: 7px 10px; border: 1px solid #e8e8e8; border-radius: 999px; background: #fafafa; color: #646464; font-size: 9px; font-weight: 900; letter-spacing: .07em; }
+#giftCardsPage .gift-store-product-gold .gift-store-discount { border-color: #ebdfbd; background: #fcf8eb; color: #9a7a2f; }
+#giftCardsPage .gift-store-product-info > p { margin: 9px 0 17px; color: #929292; font-size: 10px; line-height: 1.6; }
+#giftCardsPage .gift-store-product-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 14px; border-top: 1px solid #f0f0f0; }
+#giftCardsPage .gift-store-product-bottom > div:first-child { display: flex; min-width: 0; flex-direction: column; gap: 5px; }
+#giftCardsPage .gift-store-product-bottom small { color: #aaa; font-size: 7px; font-weight: 850; letter-spacing: .12em; }
+#giftCardsPage .gift-store-product-bottom > div:first-child > strong { color: #303030; font-size: 25px; font-weight: 850; letter-spacing: -.045em; white-space: nowrap; }
+#giftCardsPage .gift-store-product-bottom > div:first-child > strong span { color: #999; font-size: 9px; font-weight: 800; letter-spacing: .05em; }
+#giftCardsPage .gift-store-product-actions { display: flex; align-items: center; justify-content: flex-end; gap: 7px; flex-wrap: wrap; }
+#giftCardsPage .gift-store-detail-button,
+#giftCardsPage .gift-store-buy-button { display: inline-flex; min-height: 36px; align-items: center; justify-content: center; padding: 0 12px; border: 1px solid #e5e5e5; border-radius: 9px; background: #fff; color: #606060; font: inherit; font-size: 9px; font-weight: 800; cursor: pointer; box-shadow: 0 3px 10px rgba(0,0,0,.04); transition: background .18s ease, transform .18s ease, box-shadow .18s ease; }
+#giftCardsPage .gift-store-detail-button:hover { transform: translateY(-1px); background: #fafafa; box-shadow: 0 6px 14px rgba(0,0,0,.07); }
+#giftCardsPage .gift-store-buy-button { border-color: #dedede; background: #f3f3f3; color: #999; cursor: not-allowed; box-shadow: none; }
+#giftCardsPage .gift-store-safety-note { display: flex; align-items: flex-start; gap: 9px; margin: 0; padding: 12px 14px; border: 1px solid #ededed; border-radius: 11px; background: #fafafa; color: #888; font-size: 9px; line-height: 1.65; }
+#giftCardsPage .gift-store-safety-note .icon { width: 15px; height: 15px; flex: 0 0 15px; margin-top: 1px; }
+#giftCardsPage .gift-cards-loyalty-section { gap: 17px; padding-top: 10px; }
+#giftCardsPage .gift-cards-loyalty-heading { align-items: flex-start; flex-direction: column; gap: 0; }
+.gift-card-info-dialog { width: min(470px, 100%); }
+.gift-card-info-summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 5px 0 16px; padding: 13px 14px; border: 1px solid #ededed; border-radius: 11px; background: #fafafa; }
+.gift-card-info-summary strong { color: #555; font-size: 12px; }
+.gift-card-info-summary b { color: #303030; font-size: 18px; white-space: nowrap; }
+.gift-card-info-dialog > p { color: #777; font-size: 11px; line-height: 1.7; }
+.gift-card-info-confirm { display: inline-flex; min-height: 40px; align-items: center; justify-content: center; padding: 0 17px; border: 1px solid #e2e2e2; border-radius: 9px; background: #fafafa; color: #555; font: inherit; font-size: 10px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,.05); }
+.gift-card-info-confirm:hover { background: #fff; box-shadow: 0 7px 16px rgba(0,0,0,.08); }
+body.visible-borders-ui #giftCardsPage :is(.gift-store-product, .gift-store-currency, .gift-store-discount, .gift-store-detail-button, .gift-store-buy-button, .gift-store-safety-note) { border-color: #777 !important; box-shadow: 0 5px 18px rgba(0,0,0,.14) !important; }
+@media (max-width: 700px) {
+  #giftCardsPage .gift-store-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  #giftCardsPage .gift-store-heading { align-items: flex-start; flex-direction: column; gap: 10px; }
+  #giftCardsPage .gift-store-product { border-radius: 15px; }
+  #giftCardsPage .gift-store-product-info { padding: 15px; }
+  #giftCardsPage .gift-store-product-title h3 { font-size: 20px; }
+  #giftCardsPage .gift-store-product-bottom { align-items: flex-start; flex-direction: column; gap: 13px; }
+  #giftCardsPage .gift-store-product-actions { width: 100%; justify-content: stretch; }
+  #giftCardsPage .gift-store-product-actions button { flex: 1; }
+  #giftCardsPage .gift-store-safety-note { padding: 11px 12px; font-size: 8px; }
+  #giftCardsPage .gift-cards-loyalty-heading h2 { font-size: 21px; }
+  .gift-card-info-dialog { padding: 24px 18px; }
+  .gift-card-info-summary b { font-size: 16px; }
+}
+
+
+/* CUSTOMER PROFILE PHOTO — private Firebase Storage avatar and square crop editor. */
+#profileModal .profile-member-avatar.has-custom-avatar img,
+#profileModal .profile-avatar-frame.has-custom-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: none;
+}
+#profileModal .profile-member-avatar.has-custom-avatar img { display: block; }
+.profile-avatar-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 10px 0 4px;
+}
+.profile-avatar-actions button {
+  min-height: 30px;
+  padding: 0 11px;
+  border: 1px solid #ead9cb;
+  border-radius: 999px;
+  color: #936b4f;
+  background: #fff;
+  box-shadow: 0 3px 10px rgba(94, 74, 55, .06);
+  font: 700 9px/1 Arial, sans-serif;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+.profile-avatar-actions button:hover { border-color: #d4b69c; background: #fffaf5; transform: translateY(-1px); }
+.profile-avatar-actions .profile-avatar-remove { color: #9a7770; border-color: #eadedb; }
+.profile-avatar-actions button:disabled { opacity: .55; cursor: wait; transform: none; }
+.profile-avatar-status { min-height: 0; margin: 0 0 8px; color: #9b8d80; font: 400 8px/1.45 Arial, sans-serif; overflow-wrap: anywhere; }
+.profile-avatar-status:empty { display: none; }
+.profile-avatar-status.is-error { color: #b35c52; }
+.profile-avatar-editor-backdrop {
+  z-index: 2240;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(35, 31, 28, .56);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+}
+.profile-avatar-editor-backdrop.hidden { display: none !important; }
+.profile-avatar-editor-panel {
+  width: min(440px, 100%);
+  max-height: min(92dvh, 760px);
+  overflow: auto;
+  padding: clamp(17px, 4vw, 25px);
+  border: 1px solid #eee4d9;
+  border-radius: 22px;
+  color: #594d43;
+  background: linear-gradient(155deg, #fffdfa, #f8f3ed);
+  box-shadow: 0 24px 80px rgba(34, 26, 20, .25);
+}
+.profile-avatar-editor-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.profile-avatar-editor-header > div > span { color: #b38a6b; font: 800 8px/1.4 Arial, sans-serif; letter-spacing: .17em; }
+.profile-avatar-editor-header h2 { margin: 5px 0 0; color: #594d43; font: 800 clamp(20px, 4vw, 25px)/1.15 Arial, sans-serif; }
+.profile-avatar-editor-header .modal-close { flex: none; border-radius: 10px; border-color: #e9ded3; color: #8e8176; }
+#profileAvatarEditorDescription { margin: 11px 0 17px; color: #8d8176; font: 400 11px/1.65 Arial, sans-serif; }
+.profile-avatar-crop-stage {
+  position: relative;
+  width: min(100%, 320px);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid #dfd0c1;
+  border-radius: 18px;
+  background: repeating-conic-gradient(#eee9e3 0% 25%, #f8f5f1 0% 50%) 50% / 20px 20px;
+  box-shadow: inset 0 0 0 5px rgba(255,255,255,.62), 0 9px 24px rgba(88, 69, 49, .10);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.profile-avatar-crop-stage.is-dragging { cursor: grabbing; }
+.profile-avatar-crop-stage > img { position: absolute; top: 0; left: 0; max-width: none; max-height: none; pointer-events: none; user-select: none; }
+.profile-avatar-crop-guide { position: absolute; inset: 0; pointer-events: none; border: 1px solid rgba(255,255,255,.85); box-shadow: inset 0 0 0 1px rgba(83, 67, 52, .13); }
+.profile-avatar-crop-guide::before { content: ""; position: absolute; inset: 12%; border: 1px dashed rgba(255,255,255,.72); border-radius: 50%; box-shadow: 0 0 0 999px rgba(28, 22, 17, .06); }
+.profile-avatar-zoom { display: flex; align-items: center; justify-content: space-between; gap: 14px; max-width: 320px; margin: 17px auto 0; color: #75665a; font: 700 10px Arial, sans-serif; }
+.profile-avatar-zoom input { flex: 1; min-width: 0; accent-color: #b98e70; }
+.profile-avatar-editor-hint { max-width: 320px; margin: 10px auto 0; color: #a49689; font: 400 9px/1.55 Arial, sans-serif; }
+.profile-avatar-upload-progress { height: 6px; max-width: 320px; margin: 13px auto 0; overflow: hidden; border-radius: 99px; background: #ece3da; }
+.profile-avatar-upload-progress[hidden] { display: none !important; }
+.profile-avatar-upload-progress span { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #d3b398, #a87a58); transition: width .15s linear; }
+.profile-avatar-upload-status { min-height: 14px; max-width: 320px; margin: 7px auto 0; color: #9a8777; font: 400 9px/1.5 Arial, sans-serif; }
+.profile-avatar-editor-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+.profile-avatar-editor-actions button { min-height: 40px; padding: 0 16px; border: 1px solid #e6d8ca; border-radius: 12px; color: #887565; background: #fff; font: 700 10px Arial, sans-serif; cursor: pointer; }
+.profile-avatar-editor-actions .profile-avatar-save { border-color: #b98e70; color: #fff; background: linear-gradient(115deg, #c8a487, #a97a59); box-shadow: 0 5px 13px rgba(169, 122, 89, .18); }
+.profile-avatar-editor-actions button:disabled { opacity: .55; cursor: wait; }
+.profile-avatar-editor-backdrop.is-uploading .modal-close,
+.profile-avatar-editor-backdrop.is-uploading .profile-avatar-cancel { opacity: .45; pointer-events: none; }
+@media (max-width: 520px) {
+  .profile-avatar-editor-backdrop { padding: 10px; }
+  .profile-avatar-editor-panel { border-radius: 18px; }
+  .profile-avatar-crop-stage { width: min(100%, 290px); }
+  .profile-avatar-editor-actions button { flex: 1; padding: 0 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .profile-avatar-actions button,
+  .profile-avatar-upload-progress span { transition: none; }
+}
+
+
+/* ============================================================
+   CUSTOMER PROFILE — clean white, soft gray and light coffee UI
+   ============================================================ */
+#profileModal.profile-modal-backdrop {
+  background: rgba(47, 44, 41, .52);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+#profileModal .profile-window {
+  color: #514b45;
+  border: 1px solid #e9e6e2;
+  background: #fff;
+  box-shadow:
+    0 28px 84px rgba(35, 33, 30, .22),
+    0 8px 24px rgba(153, 128, 105, .08);
+  scrollbar-color: #d8d3cd #f7f6f4;
+}
+#profileModal .profile-window::before {
+  height: 4px;
+  background: linear-gradient(90deg, #c9aa91 0%, #e8d8ca 48%, #d7d4d0 100%);
+  box-shadow: none;
+}
+#profileModal .profile-window::after {
+  opacity: .025;
+  background-image: radial-gradient(rgba(105, 99, 92, .24) .65px, transparent .65px);
+  background-size: 20px 20px;
+}
+#profileModal .profile-close {
+  border-color: #e8e4df;
+  color: #88796c;
+  background: rgba(255, 255, 255, .96);
+  box-shadow: 0 4px 14px rgba(48, 45, 41, .09);
+}
+#profileModal .profile-close:hover {
+  border-color: #d7c4b3;
+  color: #8c674d;
+  background: #fff;
+  box-shadow: 0 7px 18px rgba(48, 45, 41, .13);
+}
+#profileModal .profile-hero {
+  color: #514b45;
+  border-bottom: 1px solid #ebe7e2;
+  background:
+    radial-gradient(circle at 88% 8%, rgba(230, 214, 199, .25), transparent 32%),
+    linear-gradient(115deg, #fff 0%, #fff 68%, #fbf8f5 100%);
+}
+#profileModal .profile-hero::after {
+  opacity: .035;
+  background: repeating-linear-gradient(0deg, transparent 0 5px, rgba(125, 112, 99, .10) 5px 6px);
+}
+#profileModal .profile-avatar-frame {
+  border-color: #fff;
+  background: linear-gradient(145deg, #fff 0%, #f7f2ed 100%);
+  box-shadow:
+    0 0 0 5px rgba(255, 255, 255, .92),
+    0 9px 24px rgba(53, 49, 44, .10),
+    0 3px 10px rgba(177, 145, 119, .08);
+}
+#profileModal .profile-identity h2 {
+  color: #4c4742;
+  font-weight: 800;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+#profileModal .profile-identity p { color: #837970; }
+#profileModal .profile-body,
+#profileModal .profile-account-body { background: #fff; }
+#profileModal .profile-auth-panel,
+#profileModal .profile-account-panel {
+  border: 1px solid #e9e6e2;
+  background: #fff;
+  box-shadow:
+    0 12px 34px rgba(45, 43, 40, .055),
+    0 3px 12px rgba(166, 139, 116, .045);
+}
+#profileModal .profile-auth-showcase {
+  border-color: #e8dfd7;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(239, 226, 214, .58), transparent 42%),
+    linear-gradient(145deg, #fff 0%, #faf7f4 100%) !important;
+  box-shadow: 0 10px 28px rgba(58, 54, 50, .055);
+}
+#profileModal .profile-auth-card,
+#profileModal .profile-about-card,
+#profileModal .profile-workspace,
+#profileModal .profile-reward-history,
+#profileModal .profile-admin-panel,
+#profileModal .profile-dashboard-sidebar,
+#profileModal .profile-reward-card {
+  border-color: #e9e6e2;
+  background: #fff;
+  box-shadow:
+    0 9px 25px rgba(47, 45, 42, .055),
+    0 2px 8px rgba(174, 146, 121, .04);
+}
+#profileModal .profile-account-toolbar {
+  border: 1px solid #e9e5e0;
+  color: #62584f;
+  background: linear-gradient(110deg, #fff 0%, #fbf8f5 100%);
+  box-shadow: 0 7px 20px rgba(50, 47, 43, .055);
+}
+#profileModal .profile-account-toolbar b { color: #62584f; }
+#profileModal .profile-signout-button {
+  border-color: #e5ddd5;
+  color: #8e715b;
+  background: #fff;
+  box-shadow: 0 3px 10px rgba(50, 47, 43, .045);
+}
+#profileModal .profile-signout-button:hover {
+  border-color: #d8c2af;
+  color: #79583f;
+  background: #fdfaf7;
+}
+#profileModal .profile-dashboard-nav button {
+  border-color: #ece8e4;
+  color: #776e66;
+  background: #fff;
+  box-shadow: 0 3px 10px rgba(48, 45, 41, .035);
+}
+#profileModal .profile-dashboard-nav button.is-active {
+  border-color: #e1d2c4;
+  color: #8d6b52;
+  background: #fbf7f3;
+  box-shadow: 0 5px 13px rgba(105, 82, 62, .075);
+}
+#profileModal .profile-member-summary,
+#profileModal .profile-member-stats > div {
+  border-color: #ebe7e2;
+  background: #fff;
+  box-shadow: 0 4px 13px rgba(48, 45, 41, .035);
+}
+#profileModal .profile-verify-notice {
+  border-color: #e8ded4;
+  color: #75685e;
+  background: #fcf9f6;
+  box-shadow: 0 6px 18px rgba(53, 49, 44, .045);
+}
+#profileModal .profile-verify-notice button {
+  border-color: #dfcbbb;
+  color: #87664e;
+  background: #fff;
+  box-shadow: 0 3px 10px rgba(59, 51, 44, .055);
+}
+#profileModal .profile-verify-notice button:hover {
+  border-color: #cdb29b;
+  background: #faf6f2;
+}
+#profileModal .profile-auth-form input,
+#profileModal .profile-sponsor-form input,
+#profileModal .profile-work-form input,
+#profileModal .profile-work-form textarea {
+  border-color: #e6e2dd;
+  color: #514b45;
+  background: #fff;
+  box-shadow: inset 0 1px 2px rgba(47, 44, 40, .025);
+}
+#profileModal .profile-auth-form input:focus,
+#profileModal .profile-sponsor-form input:focus,
+#profileModal .profile-work-form input:focus,
+#profileModal .profile-work-form textarea:focus {
+  border-color: #cdb49f;
+  box-shadow: 0 0 0 3px rgba(193, 160, 133, .15);
+}
+#profileModal .profile-heading-icon {
+  border-color: #e8ddd3;
+  color: #a27d60;
+  background: linear-gradient(145deg, #fff 0%, #f8f2ed 100%);
+  box-shadow: 0 4px 12px rgba(52, 47, 42, .055);
+}
+#profileModal .profile-exp-track { background: #efedea; }
+#profileModal .profile-exp-track > span {
+  background: linear-gradient(90deg, #cdb49f, #a9876b);
+}
+#profileModal .profile-giftcards-link,
+#profileModal .profile-form-cancel,
+#profileModal .profile-auth-link { color: #96765e; }
+#profileModal .profile-auth-submit,
+#profileModal .profile-form-submit,
+#profileModal .profile-add-work-button {
+  background: linear-gradient(110deg, #b9987e 0%, #c8ac95 58%, #b58f72 100%);
+  box-shadow: 0 6px 16px rgba(99, 75, 56, .13);
+}
+#profileModal .profile-auth-submit:hover:not(:disabled),
+#profileModal .profile-form-submit:hover:not(:disabled),
+#profileModal .profile-add-work-button:hover:not(:disabled) {
+  box-shadow: 0 9px 21px rgba(99, 75, 56, .17);
+}
+#profileModal .profile-footer {
+  border-top-color: #ebe7e2;
+  color: #91867c;
+  background: #fff;
+}
+@media (max-width: 700px) {
+  #profileModal .profile-hero {
+    background:
+      radial-gradient(circle at 88% 8%, rgba(230, 214, 199, .20), transparent 32%),
+      #fff;
+  }
+  #profileModal .profile-auth-panel,
+  #profileModal .profile-account-panel { box-shadow: 0 8px 22px rgba(45, 43, 40, .05); }
+}
+
+
+
+/* PROFILE HEADER CLEANUP — remove header avatar and enlarge the welcome mascot. */
+#profileModal .profile-hero {
+  gap: 8px;
+}
+#profileModal .profile-auth-welcome {
+  min-height: 270px;
+  gap: 12px;
+}
+#profileModal .profile-auth-welcome-icon {
+  width: 174px;
+  height: 174px;
+  margin-bottom: 5px;
+  border-radius: 46px;
+}
+#profileModal .profile-auth-welcome-icon img {
+  width: 138px;
+  height: 138px;
+}
+@media (max-width: 760px) {
+  #profileModal .profile-auth-welcome {
+    min-height: 245px;
+    gap: 10px;
+  }
+  #profileModal .profile-auth-welcome-icon {
+    width: 150px;
+    height: 150px;
+    border-radius: 40px;
+  }
+  #profileModal .profile-auth-welcome-icon img {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+/* CUSTOMER PROFILE — enlarged account avatar in the left summary card. */
+#profileModal .profile-member-avatar {
+  width: 200px;
+  height: 200px;
+  margin: 12px 0 18px;
+  flex: 0 0 200px;
+}
+#profileModal .profile-member-avatar img {
+  width: 184px;
+  height: 184px;
+  object-fit: contain;
+}
+@media (max-width: 760px) {
+  #profileModal .profile-member-avatar {
+    width: 148px;
+    height: 148px;
+    margin: 8px 0 14px;
+    flex-basis: 148px;
+  }
+  #profileModal .profile-member-avatar img {
+    width: 134px;
+    height: 134px;
+  }
+}
+@media (max-width: 380px) {
+  #profileModal .profile-member-avatar {
+    width: 124px;
+    height: 124px;
+    flex-basis: 124px;
+  }
+  #profileModal .profile-member-avatar img {
+    width: 110px;
+    height: 110px;
+  }
+}
+
+
+/* EMAIL VERIFICATION — Gmail card styled like the payment method tiles. */
+#profileModal .profile-verify-notice {
+  width: 100%;
+  padding: 16px 18px;
+  border-color: #e8d7c4;
+  border-radius: 16px;
+  background: linear-gradient(110deg, #fffaf5 0%, #f8f2ec 100%);
+  transition: border-color .22s ease, background .22s ease, box-shadow .22s ease;
+}
+#profileModal .profile-verify-notice.is-verified {
+  border-color: #cfe5d4;
+  color: #587b61;
+  background: linear-gradient(110deg, #f8fcf8 0%, #eff8f0 100%);
+  box-shadow: 0 7px 20px rgba(48, 91, 58, .065);
+}
+#profileModal .profile-verify-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 174px;
+  align-items: center;
+  gap: 22px;
+  width: 100%;
+}
+#profileModal .profile-verify-copy { min-width: 0; }
+#profileModal .profile-verify-message {
+  margin: 0;
+  color: #75685e;
+  font: 600 11px/1.75 Arial, sans-serif;
+}
+#profileModal .profile-verify-notice.is-verified .profile-verify-message { color: #587b61; }
+#profileModal .profile-verify-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 14px;
+}
+#profileModal .profile-verify-actions button[hidden] { display: none !important; }
+#profileModal .profile-gmail-verification-card {
+  position: relative;
+  display: flex;
+  width: 174px;
+  min-height: 148px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 17px 13px 12px;
+  border: 1px solid #eaeaea;
+  border-radius: 17px;
+  background: #fff;
+  box-shadow: 0 7px 19px rgba(0, 0, 0, .075);
+  color: #555;
+  text-align: center;
+  text-decoration: none;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+#profileModal .profile-gmail-verification-card:hover,
+#profileModal .profile-gmail-verification-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: #d8d8d8;
+  box-shadow: 0 12px 25px rgba(0, 0, 0, .12);
+  outline: none;
+}
+#profileModal .profile-gmail-verification-card:focus-visible {
+  outline: 3px solid rgba(92, 153, 105, .22);
+  outline-offset: 3px;
+}
+#profileModal .profile-gmail-verification-card img {
+  display: block;
+  width: 100%;
+  max-width: 145px;
+  height: 76px;
+  object-fit: contain;
+}
+#profileModal .profile-gmail-verification-card small {
+  color: #999;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+#profileModal .profile-gmail-verification-badge {
+  position: absolute;
+  top: -10px;
+  right: -8px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 25px;
+  padding: 0 10px;
+  border: 1px solid #e3cdb7;
+  border-radius: 999px;
+  background: #fffaf4;
+  box-shadow: 0 4px 11px rgba(49, 43, 37, .11);
+  color: #987456;
+  font: 800 9px/1 Arial, sans-serif;
+  white-space: nowrap;
+}
+#profileModal .profile-verify-notice.is-verified .profile-gmail-verification-badge {
+  border-color: #b9ddc2;
+  background: #eaf7ed;
+  box-shadow: 0 4px 12px rgba(45, 112, 62, .14);
+  color: #2f8a49;
+}
+@media (max-width: 700px) {
+  #profileModal .profile-verify-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 17px;
+  }
+  #profileModal .profile-gmail-verification-card {
+    width: min(100%, 220px);
+    min-height: 132px;
+    justify-self: center;
+  }
+  #profileModal .profile-gmail-verification-card img { height: 70px; }
+  #profileModal .profile-verify-actions { justify-content: center; }
+}
+
+/* CONNECTION STATUS BANNER — uses Makii's original supplied PNG artwork. */
+#profileModal .profile-gmail-verification-card {
+  box-sizing: border-box;
+  overflow: hidden;
+  min-height: 170px;
+  padding: 0;
+  gap: 5px;
+  justify-content: flex-start;
+  border-radius: 17px;
+  background: #fff;
+}
+#profileModal .profile-gmail-verification-badge {
+  position: relative;
+  /* Reset the old floating-pill offsets; otherwise overflow:hidden clips the PNG. */
+  top: auto;
+  right: auto;
+  bottom: auto;
+  left: auto;
+  z-index: 1;
+  display: block;
+  align-self: stretch;
+  box-sizing: border-box;
+  width: calc(100% + 2px);
+  /* Keep the complete 1080x150 artwork visible at the button's width. */
+  height: 34px;
+  min-height: 34px;
+  flex: 0 0 34px;
+  margin: -1px -1px 8px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 16px 16px 0 0;
+  background: transparent;
+  box-shadow: none;
+  color: #fff;
+  line-height: 0;
+  white-space: nowrap;
+}
+#profileModal .profile-verify-notice.is-verified .profile-gmail-verification-badge {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #fff;
+}
+#profileModal .profile-gmail-verification-card img.profile-gmail-status-banner-art {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: auto;
+  bottom: auto;
+  display: block;
+  box-sizing: border-box;
+  /* Keep the PNG's native proportions: scale by banner height, never stretch X/Y independently. */
+  width: auto;
+  max-width: none;
+  height: 100%;
+  margin: 0;
+  object-fit: contain;
+  object-position: left center;
+}
+#profileModal .profile-connection-status-label {
+  position: absolute;
+  top: 50%;
+  /* The divider in the original 1080x150 artwork lands around 46px at 34px tall. */
+  left: 52px;
+  display: block;
+  margin: 0;
+  padding: 0 4px;
+  line-height: 1;
+  transform: translateY(-50%);
+  color: #fff;
+  font: 800 9px/1 Arial, sans-serif;
+  letter-spacing: .09em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, .08);
+}
+#profileModal .profile-gmail-verification-card.is-connected { border-color: #c8e8c0; }
+#profileModal .profile-gmail-verification-card.is-not-connected { border-color: #f0c7c7; }
+#profileModal .profile-gmail-verification-card img:not(.profile-gmail-status-banner-art) {
+  display: block;
+  box-sizing: content-box;
+  width: 100%;
+  max-width: 136px;
+  height: 69px;
+  margin: 9px auto 0;
+  object-fit: contain;
+}
+#profileModal .profile-gmail-verification-card small {
+  margin: 0 0 11px;
+  color: #999;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+@media (max-width: 700px) {
+  #profileModal .profile-gmail-verification-card {
+    width: min(100%, 220px);
+    min-height: 162px;
+  }
+  #profileModal .profile-gmail-verification-badge {
+    height: 34px;
+    min-height: 34px;
+    flex-basis: 34px;
+  }
+  #profileModal .profile-gmail-verification-card img:not(.profile-gmail-status-banner-art) {
+    height: 66px;
+    margin-top: 9px;
+  }
+}
+
+/* CUSTOMER PROFILE QUICK ACCESS — Gmail-style white shortcut buttons with integrated top banners. */
+#profileModal .profile-quick-access {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #e9e6e2;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 8px 22px rgba(45, 43, 40, .045);
+}
+#profileModal .profile-quick-access-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+#profileModal .profile-quick-access-heading > div > span {
+  color: #b39a86;
+  font: 800 8px/1.3 Arial, sans-serif;
+  letter-spacing: .13em;
+}
+#profileModal .profile-quick-access-heading h3 {
+  margin: 4px 0 0;
+  color: #4e4944;
+  font: 800 14px/1.25 Arial, sans-serif;
+}
+#profileModal .profile-quick-access-heading > small {
+  color: #aaa097;
+  font: 700 7px/1.3 Arial, sans-serif;
+  letter-spacing: .1em;
+  text-align: right;
+}
+#profileModal .profile-quick-access-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 174px));
+  justify-content: center;
+  align-items: stretch;
+  gap: 16px;
+}
+#profileModal .profile-quick-card {
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 170px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0;
+  padding: 0 11px 11px;
+  overflow: hidden;
+  border: 1px solid #e9e9e9;
+  border-radius: 17px;
+  background: #fff;
+  color: #555;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 7px 19px rgba(0, 0, 0, .075);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+#profileModal .profile-quick-card:hover,
+#profileModal .profile-quick-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: #d8d8d8;
+  background: #fff;
+  box-shadow: 0 12px 25px rgba(0, 0, 0, .12);
+}
+#profileModal .profile-quick-card:focus-visible {
+  outline: 3px solid rgba(92, 153, 105, .22);
+  outline-offset: 3px;
+}
+#profileModal .profile-quick-card-banner {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  align-self: stretch;
+  width: calc(100% + 24px);
+  height: 34px;
+  min-height: 34px;
+  flex: 0 0 34px;
+  margin: -1px -12px 9px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 16px 16px 0 0;
+  background: transparent;
+  color: #fff;
+  line-height: 0;
+  white-space: nowrap;
+}
+#profileModal .profile-quick-card-banner-art {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: auto;
+  max-width: none;
+  height: 100%;
+  margin: 0;
+  object-fit: contain;
+  object-position: left center;
+}
+#profileModal .profile-quick-card-banner-art[hidden] { display: none !important; }
+#profileModal .profile-quick-card-banner-label {
+  position: absolute;
+  top: 50%;
+  left: 52px;
+  display: block;
+  margin: 0;
+  padding: 0 4px;
+  transform: translateY(-50%);
+  color: #fff;
+  font: 800 9px/1 Arial, sans-serif;
+  letter-spacing: .09em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, .08);
+}
+#profileModal .profile-quick-card-banner.is-action {
+  background: linear-gradient(90deg, #f0e9e1 0%, #f8f5f1 100%);
+  color: #907a67;
+}
+#profileModal .profile-quick-card-banner.is-action::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 45px;
+  width: 1px;
+  background: rgba(150, 126, 105, .16);
+  content: "";
+}
+#profileModal .profile-quick-card-banner.is-action .profile-quick-card-banner-label {
+  color: #8f7762;
+  font-size: 8px;
+}
+#profileModal .profile-quick-card-visual {
+  position: relative;
+  display: grid;
+  width: 65px;
+  height: 62px;
+  flex: 0 0 62px;
+  place-items: center;
+  margin: 1px auto 7px;
+  color: #a27d60;
+}
+#profileModal .profile-quick-card-visual > .icon {
+  display: block;
+  width: 51px;
+  height: 51px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.35;
+}
+#profileModal .profile-quick-card-visual.is-payment { color: #66b936; }
+#profileModal .profile-quick-card-visual.is-gift { color: #c39c56; }
+#profileModal .profile-quick-card-visual.is-rewards { color: #b89447; }
+#profileModal .profile-quick-card-visual.is-ratings { color: #8d8297; }
+#profileModal .profile-quick-card-visual-accent {
+  position: absolute;
+  right: 0;
+  bottom: 4px;
+  display: grid;
+  width: 19px;
+  height: 19px;
+  place-items: center;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #c6a15d;
+  color: #fff;
+  font: 800 10px/1 Arial, sans-serif;
+}
+#profileModal .profile-quick-card-title {
+  display: block;
+  max-width: 100%;
+  margin: 0;
+  color: #514a44;
+  font: 800 10px/1.3 Arial, sans-serif;
+}
+#profileModal .profile-quick-card-description {
+  display: block;
+  max-width: 100%;
+  min-height: 24px;
+  margin: 4px 0 0;
+  color: #938981;
+  font: 400 8px/1.45 Arial, sans-serif;
+}
+#profileModal .profile-quick-card-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-top: auto;
+  padding-top: 7px;
+  color: #a18469;
+  font: 800 7px/1 Arial, sans-serif;
+  letter-spacing: .06em;
+}
+#profileModal .profile-quick-card-link .icon { width: 10px; height: 10px; }
+#profileModal .profile-quick-card-payment.is-connected { border-color: #c8e8c0; }
+#profileModal .profile-quick-card-payment.is-notConnected { border-color: #f0c7c7; }
+#profileModal .profile-quick-card-payment.is-unavailable,
+#profileModal .profile-quick-card-payment.is-signedOut { border-color: #e5e0da; }
+#profileModal .profile-quick-card-payment.is-verifyEmail,
+#profileModal .profile-quick-card-payment.is-loading { border-color: #eadfc9; }
+#profileModal .profile-quick-card-payment.is-connected .profile-quick-card-banner:not(.is-action) { background: #34c900; }
+#profileModal .profile-quick-card-payment.is-notConnected .profile-quick-card-banner:not(.is-action) { background: #f00000; }
+.profile-ratings-main { display: grid; place-items: start center; }
+.profile-ratings-empty {
+  display: flex;
+  width: min(100%, 760px);
+  min-height: 330px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(24px, 5vw, 52px);
+  border: 1px solid #e9e4de;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #fff 0%, #fbf8f5 100%);
+  box-shadow: 0 9px 24px rgba(45, 43, 40, .05);
+  text-align: center;
+}
+.profile-ratings-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  margin-bottom: 17px;
+  border: 1px solid #eadfce;
+  border-radius: 17px;
+  background: #fbf7ef;
+  color: #a88d63;
+}
+.profile-ratings-empty-icon .icon { width: 29px; height: 29px; }
+.profile-ratings-kicker { color: #ad9986; font: 800 8px/1.4 Arial, sans-serif; letter-spacing: .14em; }
+.profile-ratings-empty h2 { margin: 10px 0 9px; color: #4c4742; font: 800 clamp(19px, 3vw, 26px)/1.25 Arial, sans-serif; }
+.profile-ratings-empty > p { max-width: 510px; margin: 0; color: #827970; font: 400 11px/1.8 Arial, sans-serif; }
+.profile-ratings-empty-state {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 22px;
+  padding: 12px 18px;
+  border: 1px solid #ebe4dc;
+  border-radius: 10px;
+  background: rgba(255,255,255,.8);
+}
+.profile-ratings-empty-state b { color: #9b8167; font: 800 8px/1.3 Arial, sans-serif; letter-spacing: .1em; }
+.profile-ratings-empty-state small { color: #9a9189; font: 400 9px/1.5 Arial, sans-serif; }
+@media (max-width: 940px) {
+  #profileModal .profile-quick-access-grid { grid-template-columns: repeat(2, minmax(0, 174px)); justify-content: space-evenly; }
+}
+@media (max-width: 600px) {
+  #profileModal .profile-quick-access { padding: 12px; }
+  #profileModal .profile-quick-access-heading { align-items: flex-start; }
+  #profileModal .profile-quick-access-heading > small { max-width: 90px; }
+  #profileModal .profile-quick-access-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  #profileModal .profile-quick-card { min-height: 168px; }
+  #profileModal .profile-quick-card-banner-label { left: 49px; font-size: 8px; letter-spacing: .035em; }
+  #profileModal .profile-quick-card-banner.is-action .profile-quick-card-banner-label { font-size: 7px; }
+  .profile-ratings-empty { min-height: 290px; padding: 24px 18px; }
+}
+
+/* Portal Verse Store: Portal Cards and Portal Coins catalogues. */
+#giftCardsPage .portal-store-category-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+#giftCardsPage .portal-store-category-nav a { display: flex; min-height: 54px; flex-direction: column; justify-content: center; gap: 4px; padding: 10px 14px; border: 1px solid #e9e4d9; border-radius: 12px; background: #fffdf8; color: #5b513d; text-decoration: none; font-size: 11px; font-weight: 850; box-shadow: 0 4px 13px rgba(0,0,0,.035); transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+#giftCardsPage .portal-store-category-nav a:hover { transform: translateY(-2px); border-color: #d7c697; box-shadow: 0 8px 18px rgba(0,0,0,.07); }
+#giftCardsPage .portal-store-category-nav a span { color: #aaa08a; font-size: 8px; font-weight: 650; letter-spacing: .06em; }
+#giftCardsPage .portal-cards-section,
+#giftCardsPage .portal-coins-section { scroll-margin-top: 18px; }
+#giftCardsPage .portal-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#giftCardsPage .portal-card-product .gift-store-product-art { aspect-ratio: 1.55; background: #f7f7f7; }
+#giftCardsPage .portal-card-product-diamond .gift-store-product-art { background: #f1faff; }
+#giftCardsPage .portal-card-product-rubbie .gift-store-product-art { background: #fff5f5; }
+#giftCardsPage .portal-card-product .gift-store-product-title h3 { font-size: 20px; }
+#giftCardsPage .portal-card-product-rubbie .gift-store-product-title h3 { font-size: 17px; letter-spacing: .025em; }
+#giftCardsPage .portal-price-pending { color: #8c8c8c !important; font-size: 18px !important; letter-spacing: -.02em !important; }
+#giftCardsPage .portal-coin-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 13px; }
+#giftCardsPage .portal-coin-product { min-width: 0; border-radius: 15px; }
+#giftCardsPage .portal-coin-art { aspect-ratio: 1.12; padding: 14px; background: #fffdf5; }
+#giftCardsPage .portal-coin-art img { width: 100%; height: 100%; object-fit: contain; }
+#giftCardsPage .portal-coin-product .gift-store-product-info { padding: 14px 13px 13px; }
+#giftCardsPage .portal-coin-product .gift-store-product-title { min-height: 44px; flex-direction: column; align-items: flex-start; gap: 6px; }
+#giftCardsPage .portal-coin-product .gift-store-product-title h3 { font-size: 19px; letter-spacing: -.035em; }
+#giftCardsPage .portal-coin-product .gift-store-product-title > div > span { font-size: 6px; }
+#giftCardsPage .portal-coin-product .gift-store-product-info > p { min-height: 45px; margin: 8px 0 12px; font-size: 9px; }
+#giftCardsPage .portal-coin-product .gift-store-product-bottom { align-items: flex-start; flex-direction: column; gap: 11px; padding-top: 12px; }
+#giftCardsPage .portal-coin-product .gift-store-product-bottom > div:first-child > strong { font-size: 22px; }
+#giftCardsPage .portal-coin-product .gift-store-product-actions { width: 100%; justify-content: stretch; }
+#giftCardsPage .portal-coin-product .gift-store-product-actions button { flex: 1; min-width: 0; padding: 0 8px; font-size: 8px; }
+#giftCardsPage .portal-coin-review-badge { display: inline-flex; align-items: center; padding: 5px 7px; border: 1px solid #efdfbd; border-radius: 999px; background: #fff9e9; color: #927137; font-size: 6px; font-weight: 900; letter-spacing: .07em; white-space: nowrap; }
+#giftCardsPage .portal-coin-services { display: flex; flex-direction: column; gap: 12px; padding: 19px; border: 1px solid #eee8d9; border-radius: 15px; background: #fffdf8; }
+#giftCardsPage .portal-coin-services-heading > span { color: #b29b65; font-size: 7px; font-weight: 900; letter-spacing: .15em; }
+#giftCardsPage .portal-coin-services-heading h3 { margin: 6px 0 4px; color: #38352e; font-size: 17px; }
+#giftCardsPage .portal-coin-services-heading p { margin: 0; color: #9a9488; font-size: 9px; line-height: 1.6; }
+#giftCardsPage .portal-coin-services-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+#giftCardsPage .portal-coin-services-grid > div { display: flex; min-width: 0; min-height: 66px; flex-direction: column; justify-content: space-between; gap: 7px; padding: 10px; border: 1px solid #eee9de; border-radius: 10px; background: #fff; }
+#giftCardsPage .portal-coin-services-grid span { color: #898276; font-size: 8px; line-height: 1.4; }
+#giftCardsPage .portal-coin-services-grid strong { color: #5b4e2e; font-size: 13px; white-space: nowrap; }
+#giftCardsPage .portal-store-policy-backdrop { z-index: 75; }
+.portal-store-policy-dialog { width: min(560px, 100%); max-height: min(90vh, 780px); overflow-y: auto; padding: 30px; }
+.portal-store-policy-alert { display: inline-flex; width: fit-content; margin: 17px 0 10px; padding: 7px 10px; border: 1px solid #f0d6d2; border-radius: 999px; background: #fff6f5; color: #bd493f; font-size: 8px; font-weight: 900; letter-spacing: .12em; }
+.portal-store-policy-dialog h2 { margin: 0 0 12px; color: #292929; font-size: clamp(21px, 4vw, 27px); font-weight: 900; line-height: 1.15; letter-spacing: -.035em; }
+.portal-store-policy-lead { margin: 0 0 15px !important; padding: 14px; border-left: 3px solid #bd493f; border-radius: 0 10px 10px 0; background: #fff8f7; color: #793b35 !important; font-size: 10px !important; font-weight: 900; line-height: 1.7 !important; }
+.portal-store-policy-points { display: grid; gap: 9px; }
+.portal-store-policy-points p { margin: 0; color: #777; font-size: 10px; line-height: 1.7; }
+.portal-store-policy-points b { color: #444; }
+.portal-store-contact-link { display: flex; min-height: 42px; align-items: center; justify-content: center; margin: 17px 0 16px; padding: 9px 14px; border: 1px solid #e6e1d7; border-radius: 10px; background: #fbfaf7; color: #5d5034; text-align: center; text-decoration: none; font-size: 10px; font-weight: 850; }
+.portal-store-contact-link:hover { background: #fff; border-color: #cfc2a2; }
+.portal-store-policy-check { display: flex; align-items: flex-start; gap: 9px; margin: 0 0 13px; color: #666; font-size: 9px; font-weight: 850; line-height: 1.5; cursor: pointer; }
+.portal-store-policy-check input { width: 16px; height: 16px; flex: 0 0 16px; margin: 0; accent-color: #8a774e; }
+.portal-store-policy-continue { width: 100%; }
+.portal-store-policy-continue:disabled { opacity: .48; cursor: not-allowed; box-shadow: none; }
+body.visible-borders-ui #giftCardsPage :is(.portal-store-category-nav a, .portal-coin-services, .portal-coin-services-grid > div, .portal-store-contact-link) { border-color: #777 !important; box-shadow: 0 5px 18px rgba(0,0,0,.14) !important; }
+@media (max-width: 1100px) {
+  #giftCardsPage .portal-coin-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #giftCardsPage .portal-coin-services-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  #giftCardsPage .portal-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #giftCardsPage .portal-coin-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #giftCardsPage .portal-coin-services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  #giftCardsPage .portal-store-category-nav { grid-template-columns: 1fr; }
+  #giftCardsPage .portal-card-grid { grid-template-columns: 1fr; }
+  #giftCardsPage .portal-coin-grid { gap: 9px; }
+  #giftCardsPage .portal-coin-product .gift-store-product-info { padding: 11px; }
+  #giftCardsPage .portal-coin-product .gift-store-product-title h3 { font-size: 17px; }
+  #giftCardsPage .portal-coin-product .gift-store-product-actions { flex-direction: column; }
+  #giftCardsPage .portal-coin-product .gift-store-product-actions button { width: 100%; }
+  .portal-store-policy-dialog { padding: 23px 18px; }
 }

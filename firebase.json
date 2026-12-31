@@ -37,7 +37,7 @@
     }
   },
   "hosting": {
-    "site": "portal-verse",
+    "site": "portal-verse-21351",
     "public": ".",
     "ignore": [
       "firebase.json",

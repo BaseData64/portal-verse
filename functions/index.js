@@ -34,7 +34,7 @@ function profileDefaults(uid, displayName, email) {
   };
 }
 
-exports.ensureCustomerProfile = onCall({ region: REGION, maxInstances: 10 }, async (request) => {
+exports.ensureCustomerProfileCallable = onCall({ region: REGION, maxInstances: 10, cors: true }, async (request) => {
   const auth = requireAuth(request);
   const profileRef = db.collection("userProfiles").doc(auth.uid);
   const requestedName = cleanText(request.data && request.data.displayName, 48) || cleanText(auth.token.name, 48);

@@ -104,11 +104,15 @@
     var contactsPage = $('#contacto');
     var settingsPage = $('#userSettingsPage');
     var reviewsPage = $('#reviewsPage');
+    var profileRatingsPage = $('#profileRatingsPage');
+    var giftCardsPage = $('#giftCardsPage');
     var developerPage = $('#developerProfilePage');
     var cardSetupPage = $('#cardSetupPage');
     var noFullScreenPageOpen = (!paymentPage || paymentPage.classList.contains('hidden')) &&
       (!contactsPage || contactsPage.classList.contains('hidden')) &&
       (!reviewsPage || reviewsPage.classList.contains('hidden')) &&
+      (!profileRatingsPage || profileRatingsPage.classList.contains('hidden')) &&
+      (!giftCardsPage || giftCardsPage.classList.contains('hidden')) &&
       (!settingsPage || settingsPage.classList.contains('hidden')) &&
       (!developerPage || developerPage.classList.contains('hidden')) &&
       (!cardSetupPage || cardSetupPage.classList.contains('hidden'));
@@ -179,6 +183,194 @@
   if (reviewsTile) reviewsTile.addEventListener('click', function () { openReviewsPage(reviewsTile); });
   var closeReviewsPage = $('#closeReviewsPage');
   if (closeReviewsPage) closeReviewsPage.addEventListener('click', function () { closeModal('reviewsPage'); });
+
+  // Portal Verse Store: Portal Cards, Portal Coins and the separate EXP rewards area.
+  var giftCardsTile = $('#openGiftCardsTile');
+  var giftCardsPage = $('#giftCardsPage');
+  function openGiftCardsPage(returnFocusTo) {
+    if (!giftCardsPage) return;
+    if (returnFocusTo) modalReturnFocus.giftCardsPage = returnFocusTo;
+    giftCardsPage.classList.remove('hidden');
+    giftCardsPage.scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+    var back = $('#closeGiftCardsPage');
+    if (back) back.focus();
+    window.dispatchEvent(new CustomEvent('makii:request-rewards-refresh'));
+    var policyAck = $('#portalStoreNoticeAck');
+    var policyContinue = $('#portalStoreNoticeContinue');
+    if (policyAck) policyAck.checked = false;
+    if (policyContinue) policyContinue.disabled = true;
+    openModal('portalStorePolicyModal');
+    if (policyAck) policyAck.focus();
+  }
+  if (giftCardsTile) giftCardsTile.addEventListener('click', function () { openGiftCardsPage(giftCardsTile); });
+  var closeGiftCardsPage = $('#closeGiftCardsPage');
+  if (closeGiftCardsPage) closeGiftCardsPage.addEventListener('click', function () { closeModal('giftCardsPage'); });
+  var portalStoreNoticeAck = $('#portalStoreNoticeAck');
+  var portalStoreNoticeContinue = $('#portalStoreNoticeContinue');
+  if (portalStoreNoticeAck && portalStoreNoticeContinue) {
+    portalStoreNoticeAck.addEventListener('change', function () {
+      portalStoreNoticeContinue.disabled = !portalStoreNoticeAck.checked;
+    });
+    portalStoreNoticeContinue.addEventListener('click', function () {
+      if (!portalStoreNoticeAck.checked) return;
+      closeModal('portalStorePolicyModal');
+    });
+  }
+  $$('.portal-store-category-nav a').forEach(function (link) {
+    link.addEventListener('click', function (event) {
+      var selector = link.getAttribute('href');
+      var target = selector && $(selector, giftCardsPage);
+      if (!target || !giftCardsPage) return;
+      event.preventDefault();
+      var top = target.getBoundingClientRect().top - giftCardsPage.getBoundingClientRect().top + giftCardsPage.scrollTop - 12;
+      giftCardsPage.scrollTo({ top: top, behavior: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+  });
+  var openGiftCardsFromProfile = $('#openGiftCardsFromProfile');
+  if (openGiftCardsFromProfile) openGiftCardsFromProfile.addEventListener('click', function () {
+    closeModal('profileModal');
+    openGiftCardsPage(giftCardsTile || userProfileTile || openGiftCardsFromProfile);
+  });
+  var profilePaymentConnectionCard = $('#profilePaymentConnectionCard');
+  if (profilePaymentConnectionCard) profilePaymentConnectionCard.addEventListener('click', function () {
+    closeModal('profileModal');
+    openPaymentMethodsPage(paymentMethodsTile || profilePaymentConnectionCard);
+  });
+  var profileGiftStoreShortcut = $('#profileOpenGiftStoreShortcut');
+  if (profileGiftStoreShortcut) profileGiftStoreShortcut.addEventListener('click', function () {
+    closeModal('profileModal');
+    openGiftCardsPage(giftCardsTile || profileGiftStoreShortcut);
+  });
+  var profileRewardsShortcut = $('#profileOpenRewardsShortcut');
+  if (profileRewardsShortcut) profileRewardsShortcut.addEventListener('click', function () {
+    closeModal('profileModal');
+    openGiftCardsPage(giftCardsTile || profileRewardsShortcut);
+    window.setTimeout(function () {
+      var loyaltySection = giftCardsPage && giftCardsPage.querySelector('.gift-cards-loyalty-section');
+      if (!loyaltySection || !giftCardsPage) return;
+      var top = loyaltySection.getBoundingClientRect().top - giftCardsPage.getBoundingClientRect().top + giftCardsPage.scrollTop - 18;
+      giftCardsPage.scrollTo({ top: top, behavior: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }, 120);
+  });
+  var profileRatingsShortcut = $('#profileOpenRatingsShortcut');
+  var profileRatingsPage = $('#profileRatingsPage');
+  function openProfileRatingsPage(returnFocusTo) {
+    if (!profileRatingsPage) return;
+    if (returnFocusTo) modalReturnFocus.profileRatingsPage = returnFocusTo;
+    closeModal('profileModal');
+    profileRatingsPage.classList.remove('hidden');
+    profileRatingsPage.scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+    var back = $('#closeProfileRatingsPage');
+    if (back) back.focus();
+  }
+  if (profileRatingsShortcut) profileRatingsShortcut.addEventListener('click', function () { openProfileRatingsPage(userProfileTile || profileRatingsShortcut); });
+  var closeProfileRatingsPage = $('#closeProfileRatingsPage');
+  if (closeProfileRatingsPage) closeProfileRatingsPage.addEventListener('click', function () { closeModal('profileRatingsPage'); });
+  function openProfileFromGiftCards(trigger) {
+    closeModal('giftCardsPage');
+    openModal('profileModal', userProfileTile || trigger || giftCardsTile);
+  }
+  var giftCardsSignInButton = $('#giftCardsSignInButton');
+  if (giftCardsSignInButton) giftCardsSignInButton.addEventListener('click', function () { openProfileFromGiftCards(giftCardsSignInButton); });
+  var giftCardsOpenAccountButton = $('#giftCardsOpenAccountButton');
+  if (giftCardsOpenAccountButton) giftCardsOpenAccountButton.addEventListener('click', function () { openProfileFromGiftCards(giftCardsOpenAccountButton); });
+
+  // Portal Verse product details remain informational until consultation, checkout and issuance are configured.
+  var portalCardDetails = {
+    silver: { title: 'Portal Card SILVER', discount: '10% de descuento', price: 'Precio por definir', description: 'Portal Card SILVER de un solo uso para un proyecto elegible. Puede regalarse a otra persona. Después de utilizarla, deberás completar 3 proyectos adicionales a precio normal, entregados y pagados, antes de comprar otra.' },
+    gold: { title: 'Portal Card GOLD', discount: '20% de descuento', price: 'Precio por definir', description: 'Portal Card GOLD de un solo uso para un proyecto elegible. Puede regalarse a otra persona. Después de utilizarla, deberás completar 3 proyectos adicionales a precio normal, entregados y pagados, antes de comprar otra.' },
+    diamond: { title: 'Portal Card DIAMOND', discount: '30% de descuento', price: 'Precio por definir', description: 'Portal Card DIAMOND de un solo uso para un proyecto elegible. Puede regalarse a otra persona. Después de utilizarla, deberás completar 3 proyectos adicionales a precio normal, entregados y pagados, antes de comprar otra.' },
+    rubbie: { title: 'Portal Card RUBBIE DELUXE', discount: '50% de descuento', price: 'Precio por definir', description: 'Portal Card RUBBIE DELUXE de un solo uso para un proyecto elegible. Puede regalarse a otra persona. Después de utilizarla, deberás completar 3 proyectos adicionales a precio normal, entregados y pagados, antes de comprar otra.' }
+  };
+  $$('[data-gift-card-info]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var details = portalCardDetails[button.getAttribute('data-gift-card-info')];
+      if (!details) return;
+      var title = $('#giftCardInfoTitle');
+      var discount = $('#giftCardInfoDiscount');
+      var price = $('#giftCardInfoPrice');
+      var description = $('#giftCardInfoDescription');
+      if (title) title.textContent = details.title;
+      if (discount) discount.textContent = details.discount;
+      if (price) price.textContent = details.price;
+      if (description) description.textContent = details.description;
+      openModal('giftCardPurchaseInfoModal', button);
+    });
+  });
+  var portalCoinDetails = {
+    '300': { price: '$400 MXN', text: 'Paquete de 300 Portal Coins. Puede utilizarse en modificaciones y servicios adicionales después de que la programadora confirme el alcance.' },
+    '800': { price: '$800 MXN', text: 'Paquete de 800 Portal Coins. Puede utilizarse en modificaciones y servicios adicionales después de que la programadora confirme el alcance.' },
+    '1500': { price: '$1,700 MXN', text: 'Paquete de 1,500 Portal Coins. Puede utilizarse en modificaciones y servicios adicionales después de que la programadora confirme el alcance.' },
+    '2000': { price: '$2,800 MXN', text: 'Paquete de 2,000 Portal Coins. Al superar $2,000 MXN, requiere que envíes tu idea y recibas autorización manual antes de la compra.' },
+    '3500': { price: '$4,000 MXN', text: 'Paquete de 3,500 Portal Coins. Al superar $2,000 MXN, requiere que envíes tu idea y recibas autorización manual antes de la compra.' }
+  };
+  $$('[data-portal-coin-info]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var amount = button.getAttribute('data-portal-coin-info');
+      var details = portalCoinDetails[amount];
+      if (!details) return;
+      var title = $('#giftCardInfoTitle');
+      var discount = $('#giftCardInfoDiscount');
+      var price = $('#giftCardInfoPrice');
+      var description = $('#giftCardInfoDescription');
+      if (title) title.textContent = 'Paquete Portal Coins — ' + Number(amount).toLocaleString('es-MX') + ' PC';
+      if (discount) discount.textContent = 'Créditos digitales';
+      if (price) price.textContent = details.price;
+      if (description) description.textContent = details.text;
+      openModal('giftCardPurchaseInfoModal', button);
+    });
+  });
+
+  function renderGiftCardsState(state) {
+    state = state || {};
+    var signedIn = state.signedIn === true;
+    var loading = signedIn && state.loading === true;
+    var totalExp = Math.max(0, Number(state.totalExp) || 0);
+    var level = Math.max(1, Math.min(10, Number(state.level) || 1));
+    var targetExp = 51100;
+    var remaining = Math.max(0, targetExp - totalExp);
+    var percent = Math.min(100, Math.max(0, (totalExp / targetExp) * 100));
+    var unlocked = signedIn && (state.discountUnlocked === true || level >= 10);
+    var loginGate = $('#giftCardsLoginGate');
+    var memberState = $('#giftCardsMemberState');
+    var visual = $('#giftCardVisual');
+    if (loginGate) loginGate.hidden = signedIn;
+    if (memberState) memberState.hidden = !signedIn;
+    if (visual) visual.classList.toggle('is-unlocked', unlocked);
+    var levelValue = $('#giftCardsLevelValue');
+    if (levelValue) levelValue.textContent = loading ? 'CONSULTANDO…' : 'NIVEL ' + level;
+    var expValue = $('#giftCardsExpValue');
+    if (expValue) expValue.textContent = loading ? '—' : totalExp.toLocaleString('es-MX') + ' EXP';
+    var progressValue = $('#giftCardsProgressValue');
+    if (progressValue) progressValue.textContent = loading ? 'Sincronizando tu cuenta…' : Math.min(totalExp, targetExp).toLocaleString('es-MX') + ' / 51,100 EXP';
+    var remainingValue = $('#giftCardsRemainingValue');
+    if (remainingValue) remainingValue.textContent = loading ? 'ACTUALIZANDO' : (unlocked ? 'META COMPLETADA' : 'FALTAN ' + remaining.toLocaleString('es-MX') + ' EXP');
+    var progressFill = $('#giftCardsProgressFill');
+    if (progressFill) progressFill.style.width = percent + '%';
+    var progressTrack = $('#giftCardsProgressTrack');
+    if (progressTrack) progressTrack.setAttribute('aria-valuenow', String(Math.min(totalExp, targetExp)));
+    var statusTitle = $('#giftCardStatusTitle');
+    if (statusTitle) statusTitle.textContent = loading ? 'Consultando tu beneficio' : (unlocked ? 'Tu beneficio está desbloqueado' : 'Un descuento por desbloquear');
+    var statusText = $('#giftCardStatusText');
+    if (statusText) statusText.textContent = loading
+      ? 'Estamos sincronizando tu nivel y experiencia con la cuenta de cliente.'
+      : (unlocked
+        ? 'Has alcanzado el nivel 10 de Makii Rewards. El beneficio ya está desbloqueado; sus condiciones y proceso de canje están pendientes de configuración.'
+        : 'Alcanza el nivel 10 y acumula 51,100 EXP para desbloquear tu beneficio de cliente frecuente.');
+    var statusBadge = $('#giftCardStatusBadge');
+    if (statusBadge) statusBadge.textContent = loading ? 'SINCRONIZANDO' : (unlocked ? 'DESBLOQUEADA' : (signedIn ? 'EN PROGRESO' : 'BLOQUEADA'));
+    var quickRewardsLevel = $('#profileQuickRewardsLevel');
+    if (quickRewardsLevel) quickRewardsLevel.textContent = loading ? 'Sincronizando tu nivel…' : (signedIn ? 'Nivel ' + level + ' · tu progreso y beneficios.' : 'Inicia sesión para consultar tu progreso.');
+    var lockedNote = $('#giftCardsLockedNote');
+    var unlockedNote = $('#giftCardsUnlockedNote');
+    if (lockedNote) lockedNote.hidden = !signedIn || unlocked;
+    if (loading && lockedNote) lockedNote.querySelector('span').textContent = 'Estamos consultando el saldo de EXP de tu cuenta. El progreso se actualizará en cuanto termine la sincronización.';
+    else if (lockedNote) lockedNote.querySelector('span').textContent = 'Los proyectos se contabilizan cuando han sido entregados y pagados. Al activarse la cartera, se acreditarán la EXP y las Portal Coins correspondientes; los patrocinios verificados también pueden sumar EXP.';
+    if (unlockedNote) unlockedNote.hidden = !unlocked;
+  }
+  window.addEventListener('makii:rewards-updated', function (event) { renderGiftCardsState(event.detail); });
 
   // Configuración is a standalone full-screen page, independent from the profile modal.
   var userSettingsTile = $('#openSettingsTile');
@@ -656,11 +848,20 @@
 
   $$('.modal-backdrop').forEach(function (backdrop) {
     backdrop.addEventListener('click', function (event) {
-      if (event.target === backdrop) closeModal(backdrop.id);
+      if (event.target !== backdrop) return;
+      if (backdrop.id === 'portalStorePolicyModal') return;
+      if (backdrop.id === 'profileAvatarEditor' && backdrop.classList.contains('is-uploading')) return;
+      closeModal(backdrop.id);
     });
   });
   document.addEventListener('keydown', function (event) {
     if (event.key !== 'Escape') return;
+    var portalStorePolicy = $('#portalStorePolicyModal');
+    if (portalStorePolicy && !portalStorePolicy.classList.contains('hidden')) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      return;
+    }
     // The regional project chooser sits above Globe Mode. Escape closes only
     // that chooser first, leaving the globe and its current pose untouched.
     var chooser = $('#projectChoiceModal');
@@ -684,7 +885,7 @@
       event.stopImmediatePropagation();
       return;
     }
-    var settingsDialogIds = ['settingsFeedbackModal', 'settingsAgeModal', 'settingsTermsModal', 'settingsLanguageModal'];
+    var settingsDialogIds = ['giftCardPurchaseInfoModal', 'settingsFeedbackModal', 'settingsAgeModal', 'settingsTermsModal', 'settingsLanguageModal'];
     for (var settingsDialogIndex = 0; settingsDialogIndex < settingsDialogIds.length; settingsDialogIndex += 1) {
       var settingsDialog = $('#' + settingsDialogIds[settingsDialogIndex]);
       if (settingsDialog && !settingsDialog.classList.contains('hidden')) {
@@ -693,6 +894,13 @@
         event.stopImmediatePropagation();
         return;
       }
+    }
+    var giftCardsOverlay = $('#giftCardsPage');
+    if (giftCardsOverlay && !giftCardsOverlay.classList.contains('hidden')) {
+      closeModal('giftCardsPage');
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      return;
     }
     var paymentOverlay = $('#paymentMethodsPage');
     if (paymentOverlay && !paymentOverlay.classList.contains('hidden')) {
@@ -716,11 +924,28 @@
       event.stopImmediatePropagation();
       return;
     }
+    var profileRatingsOverlay = $('#profileRatingsPage');
+    if (profileRatingsOverlay && !profileRatingsOverlay.classList.contains('hidden')) {
+      closeModal('profileRatingsPage');
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      return;
+    }
     var settingsOverlay = $('#userSettingsPage');
     if (settingsOverlay && !settingsOverlay.classList.contains('hidden')) {
       closeModal('userSettingsPage');
       event.preventDefault();
       event.stopImmediatePropagation();
+      return;
+    }
+    var avatarEditorOverlay = $('#profileAvatarEditor');
+    if (avatarEditorOverlay && !avatarEditorOverlay.classList.contains('hidden')) {
+      if (!avatarEditorOverlay.classList.contains('is-uploading')) {
+        window.dispatchEvent(new CustomEvent('makii:avatar-editor-close'));
+        closeModal('profileAvatarEditor');
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }
       return;
     }
     var profileOverlay = $('#profileModal');
